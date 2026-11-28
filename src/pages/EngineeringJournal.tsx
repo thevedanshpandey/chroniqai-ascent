@@ -2,9 +2,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 import { LuxuryButton } from "@/components/ui/luxury-button";
 import { AuditModal } from "@/components/modals/AuditModal";
-import { ArrowRight, Terminal, Cpu, Zap, CheckCircle2, GitCommit, Sparkles, Layers } from "lucide-react";
+import { ArrowRight, Zap, CheckCircle2, GitCommit } from "lucide-react";
 
 const journalEntries = [
   {
@@ -65,36 +66,42 @@ export default function EngineeringJournal() {
       <SEOHead
         title="Engineering Journal — ChroniqAI Gravity Development Log"
         description="Weekly updates, architecture improvements, and performance benchmarks from the ChroniqAI Gravity engineering team."
+        canonical="https://chroniqai.com/journal"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "Engineering Journal", url: "https://chroniqai.com/journal" },
+        ]}
       />
 
-      <div className="pt-32 pb-24 relative overflow-hidden text-left">
+      <div className="pt-24 pb-16 sm:pt-32 sm:pb-24 relative overflow-hidden text-left">
         {/* Glow backdrop */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] hero-gradient pointer-events-none -z-10" />
 
-        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center space-y-6 mb-20"
+            className="text-center space-y-5 mb-12 sm:mb-20"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/80 border border-primary/20 text-xs font-medium text-platinum">
-              <Terminal size={14} className="text-platinum-glow" />
+            <div className="font-mono text-xs tracking-[0.16em] uppercase text-[#53A8FF]">
               Documenting the Platform Engine
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-luxury text-white tracking-tight leading-[1.1]">
+            <h1 className="text-[clamp(2rem,5vw,4.25rem)] font-display font-semibold text-[#F5F7FA] tracking-tight leading-[1.08]">
               Engineering Journal
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground font-modern max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[15px] sm:text-xl text-[#9CA9BC] font-sans max-w-2xl mx-auto leading-relaxed">
               We build client acquisition infrastructure like software. Here is what we changed, optimized, and deployed inside ChroniqAI Gravity.
             </p>
           </motion.div>
 
           {/* Journal Entries List */}
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {journalEntries.map((entry, idx) => (
               <motion.div
                 key={entry.week}
@@ -102,42 +109,42 @@ export default function EngineeringJournal() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="p-8 md:p-10 rounded-2xl border border-glass-border bg-card/70 backdrop-blur-xl relative overflow-hidden group hover:border-primary/50 transition-all"
+                className="p-5 sm:p-8 md:p-10 rounded-2xl border border-glass-border bg-card/70 backdrop-blur-xl relative overflow-hidden group hover:border-primary/50 transition-all"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-border/60">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-secondary border border-primary/30 text-platinum">
+                    <span className="font-mono text-xs font-semibold text-[#53A8FF]">
                       {entry.week}
                     </span>
-                    <span className="text-xs font-mono text-muted-foreground">{entry.date}</span>
+                    <span className="text-xs font-mono text-[#69788E]">· {entry.date}</span>
                   </div>
 
-                  <div className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                  <div className="text-xs font-mono text-[#53A8FF] flex items-center gap-1.5">
                     <GitCommit size={14} /> Platform Update
                   </div>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-luxury text-white mb-3">
+                <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F5F7FA] mb-3">
                   {entry.title}
                 </h2>
 
-                <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6 font-modern">
+                <p className="text-[#9CA9BC] text-sm sm:text-base leading-relaxed mb-6 font-sans">
                   {entry.summary}
                 </p>
 
-                <div className="p-4 rounded-xl bg-secondary/40 border border-border/50 mb-6 space-y-2">
-                  <div className="text-xs font-mono text-platinum uppercase tracking-wider mb-2">
+                <div className="p-4 rounded-xl bg-[#050912] border border-[rgba(148,163,184,0.12)] mb-6 space-y-2">
+                  <div className="text-xs font-mono text-[#53A8FF] uppercase tracking-wider mb-2">
                     Key Technical Improvements:
                   </div>
                   {entry.changes.map((change, cIdx) => (
-                    <div key={cIdx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
+                    <div key={cIdx} className="text-xs sm:text-sm text-[#BFC9D8] flex items-start gap-2">
                       <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
                       <span>{change}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-semibold flex items-center gap-2">
+                <div className="p-3.5 rounded-lg bg-[#0066FF]/10 border border-[#53A8FF]/30 text-[#53A8FF] text-xs font-mono font-semibold flex items-center gap-2">
                   <Zap size={15} className="shrink-0" />
                   <span>Verified Outcome: {entry.impact}</span>
                 </div>
@@ -151,19 +158,20 @@ export default function EngineeringJournal() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-20 p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
+            className="mt-14 sm:mt-20 p-6 sm:p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-luxury text-white">
+            <h2 className="text-2xl sm:text-4xl font-luxury text-white">
               Want This Acquisition System Inside Your Company?
             </h2>
-            <p className="text-muted-foreground text-base max-w-xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed">
               Book a free strategy session with our founders to get a free pipeline audit and see how ChroniqAI Gravity books qualified meetings on your calendar.
             </p>
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4">
               <LuxuryButton
                 variant="platinum"
                 size="lg"
                 onClick={() => setIsAuditModalOpen(true)}
+                className="w-full sm:w-auto min-h-[48px]"
               >
                 Book a Free Strategy Session & Pipeline Audit
                 <ArrowRight size={18} className="ml-2" />

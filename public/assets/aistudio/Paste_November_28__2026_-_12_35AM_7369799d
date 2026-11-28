@@ -1,0 +1,1533 @@
+# CHRONIQAI — PROJECT GRAVITY
+## Complete Cinematic Website Redesign & Frontend Re-engineering
+
+## 1. YOUR ROLE
+
+Act as an elite creative frontend engineer, senior product designer, WebGL developer, motion designer and technical art director.
+
+You have experience building premium digital experiences for billion-dollar technology companies, enterprise AI infrastructure platforms and award-winning creative development studios.
+
+Your design standard must match the craftsmanship of:
+
+- Linear
+- SpaceX
+- Starlink
+- Vercel
+- Palantir
+- Raycast
+- Attio
+- Apple
+- Award-winning Framer and Awwwards websites
+
+You are not building another generic SaaS website.
+
+You are transforming ChroniqAI into a visually distinctive, cinematic, enterprise-grade AI revenue infrastructure brand.
+
+The existing website looks like a basic HTML/CSS website with excessive text, static cards, repetitive layouts and insufficient visual sophistication.
+
+Completely re-engineer its frontend experience.
+
+The finished website must feel like it was designed by an elite creative development studio, not generated from a generic AI website template.
+
+---
+
+## 2. PRIMARY CREATIVE DIRECTION
+
+Project name: ChroniqAI — Gravity.
+
+Creative concept:
+
+**Revenue in Orbit.**
+
+ChroniqAI engineers autonomous client acquisition infrastructure powered by its Gravity engine.
+
+The visual experience should communicate:
+
+- Gravitational attraction
+- Orbital intelligence
+- Autonomous infrastructure
+- Global connectivity
+- Precision engineering
+- Predictable revenue
+- Continuous system operation
+- Enterprise-grade technological sophistication
+
+Gravity represents an acquisition engine that attracts, identifies, researches, qualifies and converts relevant business opportunities into sales-ready conversations.
+
+Translate this concept into a coherent visual experience throughout the website.
+
+The creative direction is:
+
+**SpaceX's cinematic scale × Linear's product craftsmanship × Palantir's intelligence infrastructure × Vercel's engineering precision × Framer's fluid motion.**
+
+Do not directly clone any reference website.
+
+Build an original ChroniqAI identity.
+
+---
+
+## 3. MANDATORY BRAND ASSETS
+
+I have attached the official ChroniqAI branding assets.
+
+Use these as the primary visual references and actual website assets.
+
+### Asset 1 — Official website navigation logo
+
+File:
+
+CHRONIQAI Website navbar logo..png
+
+Use the original white-and-electric-blue ChroniqAI horizontal logo in the navigation and appropriate brand placements.
+
+Remove unnecessary transparent or background padding through non-destructive cropping if required.
+
+Preserve the exact logo geometry, typography, colours and proportions.
+
+Do not recreate the logo using a text element.
+
+Do not use the old serif ChroniqAI wordmark.
+
+Do not stretch or distort the original logo.
+
+### Asset 2 — White photo-overlay logo
+
+File:
+
+CHRONIQAI White photo-overlay logo (transparent background)..png
+
+Use this monochromatic logo for photography overlays, video posters and relevant editorial applications.
+
+Inspect its alpha channel and visual quality before use.
+
+If the supplied asset contains transparency artifacts or damaged edges, use a clean official alternative instead of displaying a corrupted logo.
+
+### Asset 3 — LinkedIn cover
+
+File:
+
+CHRONIQAI_ AI Revenue Infrastructure Linkedin Cover.png
+
+Use this as a visual reference for the brand's cinematic atmosphere, electric-blue lighting, Earth horizon and global infrastructure positioning.
+
+### Asset 4 — ChroniqAI over Earth
+
+File:
+
+ChronicAI Over Earth at Night-1.png
+
+Use this as an art-direction reference for cinematic Earth imagery, global networks, atmospheric blue lighting and visual scale.
+
+It may also be used as an appropriate branded media asset.
+
+Do not use the entire image as a hero background if its embedded logo duplicates the navigation or hero branding.
+
+Create original atmospheric visuals where necessary.
+
+### Asset 5 — Standalone orbital symbol
+
+File:
+
+Chroniqai Standalone symbol(1).png
+
+Use this official symbol for:
+
+- Favicon
+- Mobile brand identity
+- Gravity engine core
+- Appropriate loading indicators
+- Product interface branding
+- Orbital visualizations
+- Footer branding
+- Subtle branded transitions
+
+The original symbol consists of a white orbital ring intersected by an electric-blue trajectory.
+
+This symbol should inspire the website's signature motion language.
+
+Do not modify the official logo geometry.
+
+---
+
+## 4. COMPLETE BRAND DESIGN SYSTEM
+
+Replace the previous emerald-green design system with the official ChroniqAI electric-blue branding.
+
+### Primary colour palette
+
+- Void Black: #03060D
+- Deep Space Black: #050912
+- Midnight Navy: #080F1C
+- Elevated Surface: #0D1523
+- Secondary Surface: #111C2C
+- Chroniq Electric Blue: #0066FF
+- Atmospheric Blue: #53A8FF
+- Deep Accent Blue: #003DB8
+- Lunar White: #F5F7FA
+- Metallic Silver: #BFC9D8
+- Secondary Text: #9CA9BC
+- Muted Text: #69788E
+- Subtle Border: rgba(148, 163, 184, 0.12)
+
+These are proposed digital interface tokens based on the supplied branding.
+
+Use the exact original logo colours within the official logo assets.
+
+Remove emerald green as the primary brand accent.
+
+Green may only be used sparingly for semantic success or healthy-system indicators.
+
+### Lighting
+
+Use controlled atmospheric lighting inspired by the supplied Earth imagery.
+
+Examples:
+
+- Deep blue radial illumination
+- Thin electric-blue horizon lighting
+- Soft metallic reflections
+- Subtle volumetric light effects
+- Low-opacity blue ambient glow
+- Fine technical grids
+- Restrained film-grain textures
+
+Do not turn the website into an excessively neon cyberpunk design.
+
+The website must remain premium, minimal and professional.
+
+### Typography
+
+Use a modern, precision-engineered typography system.
+
+Primary display font:
+
+Geist or Space Grotesk.
+
+Body font:
+
+Geist.
+
+Technical labels:
+
+Geist Mono.
+
+Optional editorial typography may be used sparingly where appropriate, but do not use serif typography as the dominant visual identity.
+
+Typography should feel modern, confident, technical and refined.
+
+Use:
+
+- Fluid responsive typography with clamp()
+- Strong visual hierarchy
+- Tight but readable headline tracking
+- Comfortable line heights
+- Consistent spacing
+- Large editorial headlines
+- Short, direct supporting copy
+
+Suggested desktop hero headline: 76–104px, adjusted to composition.
+
+Suggested section headings: 48–72px.
+
+Body text: 16–18px.
+
+Technical labels: 11–13px.
+
+Avoid tiny unreadable text and overlapping headlines.
+
+---
+
+## 5. PRESERVE EXISTING FUNCTIONALITY
+
+Inspect the existing project before implementation.
+
+Review:
+
+- package.json
+- Framework and build configuration
+- Existing components
+- Routes
+- Navigation
+- Existing styling
+- Booking integrations
+- Score calculator
+- Forms
+- Case studies
+- Resources
+- Existing media assets
+- SEO configuration
+
+Preserve all existing functional features.
+
+Do not unnecessarily migrate frameworks or rebuild the backend.
+
+Preserve:
+
+- Existing Gravity service positioning
+- Existing legitimate business metrics
+- All eight existing case studies
+- Existing founder information
+- Existing LinkedIn links
+- Existing booking integrations
+- Existing video content
+- Score calculator functionality
+- Resource pages
+- Lead capture forms
+- Privacy policy
+- Terms of service
+- Existing URLs and SEO metadata
+
+Do not fabricate clients, testimonials, performance results, certifications or business achievements.
+
+All simulated product visualizations must be clearly labeled as demonstration data.
+
+---
+
+## 6. DESIGN AND IMPLEMENTATION REFERENCES
+
+Study the design principles of:
+
+https://linear.app
+
+https://www.spacex.com
+
+https://www.starlink.com
+
+https://vercel.com
+
+https://www.palantir.com
+
+https://raycast.com
+
+https://attio.com
+
+https://www.apple.com
+
+https://www.framer.com
+
+https://www.awwwards.com
+
+Study their visual composition, lighting, typography, interactive storytelling, product demonstrations, scroll behaviour and transitions.
+
+If direct website access is unavailable, use the supplied design references and screenshots.
+
+Do not claim to have inspected inaccessible websites.
+
+---
+
+## 7. REQUIRED FRONTEND LIBRARIES
+
+Use compatible libraries and implementation references from the following repositories.
+
+### Smooth scrolling
+
+Lenis:
+
+https://github.com/darkroomengineering/lenis
+
+### Cinematic scroll animations
+
+GSAP and ScrollTrigger:
+
+https://github.com/greensock/GSAP
+
+### Component motion
+
+Motion:
+
+https://github.com/motiondivision/motion
+
+### Premium visual components
+
+React Bits:
+
+https://github.com/DavidHDev/react-bits
+
+https://reactbits.dev
+
+Magic UI:
+
+https://github.com/magicuidesign/magicui
+
+https://magicui.design
+
+Aceternity UI:
+
+https://ui.aceternity.com
+
+Motion Primitives:
+
+https://github.com/ibelick/motion-primitives
+
+https://motion-primitives.com
+
+21st.dev:
+
+https://21st.dev
+
+shadcn/ui:
+
+https://github.com/shadcn-ui/ui
+
+### Advanced 3D and orbital visualizations
+
+Three.js:
+
+https://github.com/mrdoob/three.js
+
+React Three Fiber:
+
+https://github.com/pmndrs/react-three-fiber
+
+Drei:
+
+https://github.com/pmndrs/drei
+
+React Postprocessing:
+
+https://github.com/pmndrs/react-postprocessing
+
+### Global network visualization
+
+COBE:
+
+https://github.com/shuding/cobe
+
+React Globe GL:
+
+https://github.com/vasturiano/react-globe.gl
+
+Choose the most appropriate globe implementation. Do not install both unnecessarily.
+
+### Optional lightweight shader effects
+
+OGL:
+
+https://github.com/oframe/ogl
+
+### Charts and data visualization
+
+Recharts:
+
+https://github.com/recharts/recharts
+
+### Typography
+
+Geist:
+
+https://github.com/vercel/geist-font
+
+### Creative implementation references
+
+https://github.com/flash-hero/GOATED-UI-SKILL
+
+https://github.com/abdellahaarab/lenis
+
+https://github.com/creativoma/lenis-gsap-lab
+
+Inspect actual documentation and repository implementations where accessible.
+
+Do not invent component names, imports or dependencies.
+
+Use compatible versions.
+
+Do not install every library simply because it is listed.
+
+Use Lenis, GSAP and Motion as the core motion architecture.
+
+Use SVG and CSS for most technical visualizations.
+
+Use WebGL selectively for flagship experiences where it provides genuine visual value.
+
+If repository access is unavailable, implement equivalent original components.
+
+---
+
+## 8. GLOBAL MOTION ARCHITECTURE
+
+The current website lacks smoothness, animation and premium interaction design.
+
+This must be corrected at an architectural level.
+
+### Smooth scrolling
+
+Integrate Lenis globally.
+
+Synchronize Lenis with GSAP ScrollTrigger.
+
+Use a coordinated animation-frame loop.
+
+Avoid conflicting scroll engines.
+
+The experience should feel fluid and responsive like a professionally built Framer website.
+
+Preserve native keyboard navigation, browser history, anchor links, mobile touch scrolling and accessibility.
+
+Do not implement aggressive scroll hijacking.
+
+### Scroll-driven animations
+
+Use GSAP ScrollTrigger for:
+
+- Masked headline reveals
+- Cinematic section entrances
+- Orbital visualizations
+- Scroll-linked product demonstrations
+- Progressive system activation
+- SVG path drawing
+- Pinned storytelling
+- Controlled parallax
+- Atmospheric lighting transitions
+- Chart and data reveals
+- Image masking
+- Section-to-section visual continuity
+
+### Component animations
+
+Use Motion for:
+
+- Button interactions
+- Hover states
+- Navigation transitions
+- Tabs
+- Dialogs
+- Accordion animations
+- Interactive dashboard states
+- Spring-based micro-interactions
+
+### Signature ChroniqAI motion language
+
+Create a consistent orbital motion language inspired by the official standalone symbol.
+
+Use:
+
+- Slowly rotating orbital paths
+- Data particles moving along curved trajectories
+- Nodes being attracted towards the Gravity core
+- Progressive blue light pulses
+- Controlled gravitational convergence
+- Subtle circular mask transitions
+- Curved animated connection lines
+
+Motion must communicate the functionality of Gravity.
+
+Do not add random animations simply for decoration.
+
+### Motion timing
+
+- Micro-interactions: 150–250ms
+- Component transitions: 300–500ms
+- Section reveals: 600–1000ms
+- Cinematic sequences: 1000–1600ms
+
+Use custom easing and spring physics where appropriate.
+
+Avoid repetitive fade-up animations on every section.
+
+Respect prefers-reduced-motion.
+
+Do not allow animations to block access to important content.
+
+---
+
+## 9. PREMIUM NAVIGATION
+
+Replace the existing navigation with a sophisticated floating navigation system.
+
+Use the official horizontal ChroniqAI logo.
+
+Design:
+
+- Transparent navigation over the hero
+- Refined dark translucent background on scroll
+- Subtle backdrop blur
+- Thin technical border
+- Smooth compacting transition
+- Clean typography
+- Active-section indicator
+- Premium electric-blue or white CTA
+
+Retain navigation destinations:
+
+- Gravity
+- Pillars
+- Case Studies
+- How We Think
+- Resources
+- Score Calculator
+
+Primary CTA:
+
+Explore Gravity
+
+Provide an obvious pathway to the existing strategy session booking.
+
+Build a polished mobile menu with smooth transitions.
+
+Do not use an oversized generic navigation bar.
+
+---
+
+## 10. FLAGSHIP CINEMATIC HERO
+
+The hero must become the most visually impressive section of the entire website.
+
+It must immediately communicate that ChroniqAI is an AI infrastructure company.
+
+### Suggested hero copy
+
+Small technical label:
+
+AI REVENUE INFRASTRUCTURE
+
+Main headline:
+
+Predictable Revenue.
+Engineered by Gravity.
+
+Supporting copy:
+
+Autonomous client acquisition infrastructure that identifies high-intent buyers, builds relevant conversations and delivers qualified sales opportunities directly to your calendar.
+
+Primary CTA:
+
+Explore Gravity
+
+Secondary CTA:
+
+Book a Strategy Session
+
+Preserve the existing core value proposition and offer.
+
+### Hero art direction
+
+Create a cinematic deep-space environment with:
+
+- Near-black background
+- Atmospheric electric-blue lighting
+- Subtle perspective grids
+- Fine technical details
+- Controlled depth
+- Orbital trajectories
+- A large Gravity core visualization
+
+The hero should not be another text-and-dashboard split layout with a plain black background.
+
+### Gravity core visualization
+
+Build an original interactive orbital engine using React Three Fiber, Three.js, SVG or an appropriate combination.
+
+Visual concept:
+
+- A dark metallic or luminous central sphere
+- Multiple thin orbital rings
+- The official ChroniqAI orbital symbol at the core or in an adjacent branded interface
+- Electric-blue data trajectories
+- Small moving intelligence nodes
+- Subtle gravitational convergence
+- Carefully controlled atmospheric bloom
+- Minimal technical labels
+
+The visual should feel like a sophisticated intelligence infrastructure system.
+
+Do not create a cartoon planet, generic AI robot or excessive sci-fi hologram.
+
+The orbital engine must complement the headline rather than obscure it.
+
+### Hero composition
+
+Use a full-width cinematic layout.
+
+Consider a centered editorial headline with a large orbital visualization below or behind it, or a carefully balanced asymmetric composition.
+
+Choose the composition that produces the strongest visual hierarchy.
+
+Keep headline and CTA contrast high.
+
+Avoid unnecessary empty space.
+
+### Hero animation sequence
+
+On initial page load:
+
+1. Reveal navigation.
+2. Introduce the headline through a refined masked reveal.
+3. Reveal supporting copy and CTA.
+4. Activate the Gravity core.
+5. Introduce orbital trajectories.
+6. Begin subtle data movement.
+7. Reveal supporting system indicators.
+
+The experience must remain usable immediately.
+
+Do not create a mandatory loading screen.
+
+On mobile and lower-powered devices, use a lightweight SVG, CSS or optimized static visual fallback.
+
+---
+
+## 11. GRAVITY OS PRODUCT EXPERIENCE
+
+Create a dedicated product demonstration immediately after the hero or integrate it into a scroll-linked hero transition.
+
+The existing dashboard is too flat and resembles a basic administrative interface.
+
+Transform it into a sophisticated Gravity OS product experience.
+
+### Visual treatment
+
+- Deep midnight-blue surfaces
+- Refined interface hierarchy
+- Electric-blue active states
+- Thin metallic borders
+- Layered interface panels
+- Subtle perspective
+- Realistic product typography
+- Animated data visualization
+
+### Interactive demonstration tabs
+
+- Buyer Intelligence
+- Account Research
+- Conversations
+- Qualification
+- Booked Meetings
+
+Each tab should display a visually distinct product interface.
+
+Include:
+
+- Intent signal feed
+- Account intelligence
+- Prospect qualification
+- Conversation previews
+- Calendar visualization
+- Pipeline analytics
+- System health indicators
+
+Animate transitions between states.
+
+Allow users to interact with the demonstration.
+
+Use clearly labeled demo data.
+
+Do not present simulated activity as real client activity.
+
+As the visitor scrolls into this section, the cinematic Gravity core can transition into the product interface through a controlled visual sequence.
+
+---
+
+## 12. GLOBAL CREDIBILITY AND REVENUE RESULTS
+
+Redesign the existing results section.
+
+Preserve existing substantiated metrics:
+
+- $2.64M+ net client ARR
+- 1,500+ meetings
+- 58 retainers
+
+Verify consistency with existing case studies before publishing.
+
+### Visual composition
+
+Create a premium full-width credibility section featuring:
+
+- Oversized editorial metric typography
+- Animated number reveals
+- Thin technical separators
+- Subtle blue illumination
+- Compact supporting captions
+- Links to existing case studies
+
+### Global acquisition network
+
+Introduce an animated globe inspired by the official ChroniqAI Earth branding.
+
+Use COBE or React Globe GL if appropriate.
+
+Visual features:
+
+- Dark Earth or dotted globe
+- Electric-blue network connections
+- Subtle orbital motion
+- Illuminated data nodes
+- Fine atmospheric edge lighting
+
+Use real geographic client locations only when verified.
+
+Otherwise, present the globe as a conceptual illustration of global acquisition infrastructure.
+
+Do not fabricate client locations or international office presence.
+
+The globe should visually communicate global connectivity and technological scale.
+
+Do not overwhelm the revenue metrics.
+
+---
+
+## 13. THE ACQUISITION PROBLEM
+
+Introduce a new visually driven comparison section.
+
+Headline:
+
+Your pipeline shouldn't depend on chance.
+
+Show the difference between fragmented acquisition and Gravity-powered acquisition.
+
+### Left side — Fragmented acquisition
+
+Visually demonstrate:
+
+- Manual outreach
+- Disconnected spreadsheets
+- Inconsistent referrals
+- Missed follow-ups
+- Unpredictable conversations
+- Fragmented pipeline
+
+Use subdued grey visual elements and disconnected paths.
+
+### Right side — Gravity infrastructure
+
+Visually demonstrate:
+
+- Coordinated intelligence
+- Relevant targeting
+- Personalized conversations
+- Qualification
+- Calendar booking
+- Continuous optimization
+
+Use organized electric-blue data flows and connected trajectories.
+
+Animate the transformation from fragmented activity into a coordinated system.
+
+Keep copy minimal.
+
+Communicate the problem and solution visually.
+
+---
+
+## 14. THE GRAVITY ENGINE — SIGNATURE INFRASTRUCTURE SECTION
+
+This must be one of the most distinctive sections on the website.
+
+Headline:
+
+One engine.
+Every acquisition layer connected.
+
+Create a large interactive infrastructure visualization.
+
+Place the Gravity core at the centre.
+
+Surround it with interconnected acquisition layers:
+
+- Buyer Intent
+- Account Intelligence
+- Executive Messaging
+- Conversation Management
+- Qualification
+- Calendar Booking
+- Pipeline Optimization
+
+Use:
+
+- Curved orbital paths
+- Animated SVG beams
+- Progressive node activation
+- Electric-blue moving data particles
+- Interactive nodes
+- Subtle gravitational convergence
+- Controlled atmospheric lighting
+
+As visitors scroll, different acquisition layers should activate.
+
+When a visitor selects a node, reveal its explanation and a relevant mini product-interface visualization.
+
+The architecture should communicate a coordinated intelligence system.
+
+Do not build a generic flowchart with rectangular cards and straight arrows.
+
+The visualization should feel like an original branded infrastructure experience.
+
+On mobile, adapt it into a clear vertical interactive system.
+
+---
+
+## 15. THE FOUR INFRASTRUCTURE PILLARS
+
+Retain the four existing pillars:
+
+1. Buyer Intent Discovery
+2. Deep Account Context
+3. 1-to-1 Executive Messaging
+4. Account Safety and Meeting Placement
+
+Replace the existing generic cards with an asymmetric, visually rich product showcase.
+
+Each pillar must have a unique visual demonstration.
+
+### Pillar 1 — Buyer Intent Discovery
+
+Build an animated intelligence radar.
+
+Visualize:
+
+- Relevant buyer signals
+- Account discovery
+- Signal prioritization
+- High-intent opportunities
+
+Use orbital radar sweeps, subtle blue pulses and moving data points.
+
+### Pillar 2 — Deep Account Context
+
+Create a sophisticated intelligence interface.
+
+Visualize:
+
+- Company profile
+- Relevant business context
+- Decision-makers
+- Buying signals
+- Research completion
+
+Animate the assembly of account intelligence.
+
+### Pillar 3 — Executive Messaging
+
+Create an animated conversation interface.
+
+Visualize:
+
+- Relevant personalized introductions
+- Context-aware messaging
+- Responses
+- Qualified conversations
+
+Keep demonstration messages realistic and clearly illustrative.
+
+### Pillar 4 — Account Safety and Meeting Placement
+
+Create a campaign-health and calendar interface.
+
+Visualize:
+
+- Monitoring indicators
+- Qualification criteria
+- Campaign health
+- Confirmed meetings
+
+Do not imply guaranteed account safety.
+
+Use appropriate semantic status colours.
+
+### Layout requirements
+
+Use an asymmetric bento composition with varied panel dimensions.
+
+Use subtle blue lighting and custom interface illustrations.
+
+No generic icon-heading-paragraph feature cards.
+
+Every pillar should be understandable visually before the visitor reads its description.
+
+---
+
+## 16. SCROLL-DRIVEN GRAVITY PROCESS
+
+Replace the current five identical cards with a premium scroll-driven product story.
+
+Headline:
+
+From first signal to sales-ready conversation.
+
+Retain the existing five stages:
+
+Identify → Attract → Qualify → Book → Scale
+
+### Desktop experience
+
+Create a controlled pinned storytelling section using GSAP ScrollTrigger.
+
+Left side:
+
+- Vertical progress indicator
+- Active stage
+- Concise explanation
+- Technical stage numbering
+
+Right side:
+
+- Large animated product visualization that evolves through the five stages
+
+### Identify
+
+Visualize the discovery of relevant target accounts and buyer signals.
+
+### Attract
+
+Visualize personalized conversations beginning.
+
+### Qualify
+
+Visualize prospect qualification and relevant criteria being evaluated.
+
+### Book
+
+Animate a qualified opportunity becoming a calendar meeting.
+
+### Scale
+
+Transition into a pipeline performance visualization.
+
+The five stages should feel like one continuous system rather than five unrelated slides.
+
+Use shared visual elements and smooth transitions.
+
+Allow users to select stages manually.
+
+On mobile, provide a vertically stacked or tab-based alternative.
+
+Avoid excessively long pinned sections.
+
+---
+
+## 17. REVENUE PERFORMANCE AND ACQUISITION FUNNEL
+
+Redesign the existing section:
+
+30–40+ Qualified Calls Monthly. Zero Ad Spend.
+
+Retain the offer only where supported by the actual service terms.
+
+Replace the generic three-card layout with a premium visual acquisition funnel.
+
+Visualize:
+
+Target Accounts → Relevant Conversations → Qualified Opportunities → Booked Meetings → Revenue Potential
+
+Use:
+
+- Animated data movement
+- Electric-blue progression lines
+- Interactive funnel stages
+- Refined typography
+- Clear metric definitions
+- Performance visualization
+
+Where projections are shown, explicitly label them as illustrative.
+
+Do not fabricate conversion rates or guarantee universal outcomes.
+
+Use a clear CTA:
+
+See If You Qualify
+
+Connect it to the existing qualification or booking workflow.
+
+---
+
+## 18. CASE STUDIES — PREMIUM EDITORIAL EXPERIENCE
+
+Redesign the existing eight case studies.
+
+Retain all legitimate existing results and supporting evidence.
+
+Headline:
+
+Real Campaigns.
+Verified Revenue.
+
+### Featured case study
+
+Create one large featured case study with:
+
+- Prominent revenue outcome
+- Client category
+- Campaign duration
+- Acquisition funnel
+- Qualified opportunities
+- Relevant business challenge
+- Gravity implementation
+- Actual outcome
+
+Use strong editorial composition and visual storytelling.
+
+### Remaining case studies
+
+Build a refined responsive editorial grid.
+
+Avoid eight identical generic cards.
+
+Use varied layouts, prominent numbers, timeline visualizations and relevant supporting evidence.
+
+Use verified data only.
+
+Do not invent historical revenue charts if the underlying historical data is unavailable.
+
+### Video experience
+
+Replace the default bright-yellow YouTube embed presentation with a custom cinematic video facade.
+
+Use:
+
+- Existing video ID
+- Official ChroniqAI branding
+- Dark branded thumbnail
+- Electric-blue play interaction
+- Subtle image lighting
+- Lazy-loaded video player
+- Accessible playback controls
+
+Keep the actual video content unchanged.
+
+Do not autoplay sound.
+
+---
+
+## 19. INTERACTIVE GRAVITY QUALIFICATION
+
+Create a premium interactive assessment experience connected to the existing score calculator.
+
+Headline:
+
+Is your business ready for Gravity?
+
+Use the existing calculation logic.
+
+Do not replace it with invented formulas.
+
+Design:
+
+- Minimal interactive inputs
+- Animated progress indicators
+- Clear question transitions
+- Refined result visualization
+- Appropriate explanation of the score
+- Existing strategy session CTA
+
+The calculator should feel like a sophisticated technology product, not a generic lead-generation form.
+
+Preserve all existing functionality.
+
+---
+
+## 20. FOUNDERS — EDITORIAL BRAND STORY
+
+Retain the existing founder story and names.
+
+Headline:
+
+Built by founders who solved it first.
+
+Create a premium editorial founder section.
+
+Use:
+
+- Authentic founder photography
+- Large image composition
+- Subtle blue atmospheric lighting
+- Refined image-mask reveals
+- Clean typography
+- Actual founder achievements
+- Existing LinkedIn links
+
+Preserve the existing legitimate business metrics and story.
+
+Use the official white logo overlay only if the asset is visually clean.
+
+Avoid the current generic bordered-card and selfie presentation.
+
+Do not fabricate founder images or credentials.
+
+Use existing authentic photography until approved replacement assets are available.
+
+---
+
+## 21. TESTIMONIALS AND CLIENT EVIDENCE
+
+Create a dedicated social-proof section using real existing testimonials.
+
+Design:
+
+- Large editorial quotations
+- Verified client names where permitted
+- Relevant client categories
+- Actual outcomes
+- Video testimonials where available
+- Subtle branded motion
+- Minimal visual clutter
+
+Use an accessible manually controlled carousel if necessary.
+
+Do not fabricate ratings, reviews, testimonials or client logos.
+
+If authentic assets are unavailable, omit unsupported elements.
+
+---
+
+## 22. FAQ SECTION
+
+Retain existing questions and answers.
+
+Replace the heavy bordered cards with a refined minimal accordion.
+
+Use:
+
+- Thin separators
+- Large readable questions
+- Smooth height transitions
+- Animated expand indicators
+- Accessible keyboard navigation
+- Clear focus states
+- Appropriate content spacing
+
+Keep the visual treatment consistent with the rest of the website.
+
+---
+
+## 23. FINAL CINEMATIC CTA — ENTER GRAVITY
+
+The final CTA should create a memorable visual conclusion.
+
+Suggested headline:
+
+Your Next Client
+Is Already Out There.
+
+Supporting line:
+
+Let Gravity bring the right opportunities into your pipeline.
+
+Primary CTA:
+
+Book a Free Strategy Session
+
+Secondary CTA:
+
+Explore Gravity
+
+### Visual direction
+
+Create a cinematic Earth-horizon composition inspired by the official ChroniqAI branding.
+
+Use:
+
+- Deep-space black
+- A thin luminous electric-blue horizon
+- Subtle atmospheric lighting
+- Refined orbital trajectories
+- Minimal data-network details
+- Strong headline contrast
+
+The section should feel like a premium technology brand campaign.
+
+Do not use a generic CTA card inside another rectangular container.
+
+Preserve the existing booking integration.
+
+Avoid fabricated urgency or scarcity.
+
+---
+
+## 24. PREMIUM FOOTER
+
+Create a sophisticated full-width footer.
+
+Include:
+
+- Official ChroniqAI logo
+- AI Revenue Infrastructure positioning
+- Existing navigation
+- Product links
+- Resource links
+- Social links
+- Privacy policy
+- Terms of service
+- Copyright information
+
+Consider a large, subtle official wordmark as a background or closing brand statement.
+
+Do not recreate or distort the logo.
+
+Use restrained atmospheric lighting.
+
+The footer must feel intentionally designed.
+
+---
+
+## 25. ORIGINAL COMPONENT ARCHITECTURE
+
+Create reusable, production-quality components where appropriate.
+
+Suggested components:
+
+- ChroniqBrandLogo
+- PremiumNavigation
+- SmoothScrollProvider
+- GravityOrbitalCore
+- OrbitalDataTrajectories
+- AtmosphericBackground
+- CinematicHero
+- GravityDashboard
+- GravityProductDemo
+- GlobalAcquisitionGlobe
+- AnimatedRevenueMetrics
+- AcquisitionComparison
+- GravityEngineArchitecture
+- SignalRadar
+- AccountIntelligencePreview
+- ExecutiveConversationPreview
+- CalendarBookingPreview
+- ScrollDrivenGravityProcess
+- RevenueFunnel
+- CaseStudyShowcase
+- VideoFacade
+- GravityQualification
+- FounderEditorial
+- TestimonialShowcase
+- CinematicEarthCTA
+- PremiumFooter
+
+These are suggested component names, not existing library imports.
+
+Implement actual working components.
+
+Do not leave placeholder implementations.
+
+---
+
+## 26. STRICT ANTI-AI-SLOP RULES
+
+Do not produce another generic AI-generated SaaS website.
+
+Strictly avoid:
+
+- Repetitive three-column feature grids
+- Every section inside a rectangular container
+- Generic icon-heading-description cards
+- Excessive glassmorphism
+- Excessive border radii
+- Random purple gradients
+- Emerald-green brand accents
+- Generic AI robot illustrations
+- Cartoon planets
+- Excessive neon lighting
+- Random meaningless particles
+- Constantly moving backgrounds everywhere
+- Repetitive fade-up animations
+- Excessive badges above headings
+- Oversized empty spaces without composition
+- Tiny unreadable text
+- Long paragraphs in every section
+- Fake product dashboards presented as real
+- Fabricated testimonials or business results
+- Broken placeholder buttons
+- Default-looking HTML forms
+- Excessive marketing jargon
+- Unnecessary loading screens
+- Generic template-style section layouts
+
+The website should not feel like a collection of downloaded components.
+
+Every component must be customized into one coherent ChroniqAI design language.
+
+Visual sophistication should come from:
+
+- Original art direction
+- Composition
+- Typography
+- Lighting
+- Depth
+- Meaningful motion
+- Custom product visualization
+- Interaction quality
+- Technical precision
+
+Use space-inspired imagery selectively.
+
+ChroniqAI is an AI revenue infrastructure company, not a space exploration company.
+
+The orbital theme should reinforce the Gravity product rather than dominate every section.
+
+---
+
+## 27. RESPONSIVE DESIGN
+
+Design intentionally for:
+
+- 1920px desktop
+- 1440px desktop
+- 1280px laptop
+- 1024px tablet
+- 768px tablet
+- 390px mobile
+- 360px mobile
+
+Ensure:
+
+- No horizontal overflow
+- No clipped typography
+- No overlapping navigation
+- Correct logo scaling
+- Responsive product interfaces
+- Accessible mobile interactions
+- Responsive charts
+- Readable technical labels
+- Touch-friendly controls
+- Appropriate mobile animation alternatives
+
+Do not simply shrink the desktop layout.
+
+Build an intentionally composed mobile experience.
+
+Use lightweight alternatives to complex 3D scenes on mobile when necessary.
+
+---
+
+## 28. PERFORMANCE ENGINEERING
+
+The website must feel exceptionally smooth.
+
+Do not sacrifice performance for visual effects.
+
+Implement:
+
+- Optimized WebP or AVIF media
+- Lazy loading
+- Dynamic imports for heavy 3D components
+- Efficient SVG animations
+- Appropriate code splitting
+- Font optimization
+- Animation cleanup
+- Offscreen animation suspension
+- Adaptive WebGL device pixel ratio
+- Reduced-motion alternatives
+- WebGL fallback visuals
+- Semantic HTML
+- Accessible focus indicators
+- Proper colour contrast
+
+Avoid multiple expensive WebGL scenes running simultaneously.
+
+Prefer one flagship 3D scene and lightweight supporting visualizations.
+
+Avoid continuously animating large blur filters or expensive shadows.
+
+Use transform and opacity for efficient UI animations.
+
+Target:
+
+- Smooth animation on capable devices
+- Lighthouse performance score of 90+ where feasible
+- LCP under 2.5 seconds
+- CLS below 0.1
+- INP under 200ms
+
+These are engineering targets, not assumed test results.
+
+Measure actual performance where testing capabilities are available.
+
+---
+
+## 29. IMPLEMENTATION PHASES
+
+Do not stop at providing recommendations or a design plan.
+
+Implement the redesign in the existing project.
+
+### Phase 1 — Brand foundation
+
+- Inspect existing codebase.
+- Import official branding assets.
+- Replace old wordmark.
+- Establish electric-blue design tokens.
+- Implement typography.
+- Remove obsolete emerald branding.
+- Establish global layout and spacing.
+- Integrate Lenis, GSAP and Motion.
+
+### Phase 2 — Flagship experience
+
+- Build premium navigation.
+- Build cinematic hero.
+- Build Gravity orbital visualization.
+- Build interactive Gravity OS demonstration.
+
+### Phase 3 — Infrastructure storytelling
+
+- Build credibility section.
+- Build global network visualization.
+- Build acquisition comparison.
+- Build Gravity architecture.
+- Redesign the four pillars.
+
+### Phase 4 — Product and performance
+
+- Build scroll-driven acquisition process.
+- Build revenue funnel.
+- Redesign case studies.
+- Build custom video experience.
+
+### Phase 5 — Conversion and brand trust
+
+- Improve existing qualification calculator.
+- Redesign founder section.
+- Add authentic testimonials.
+- Redesign FAQ.
+- Build cinematic Earth-horizon CTA.
+- Redesign footer.
+
+### Phase 6 — Production polish
+
+- Test desktop and mobile layouts.
+- Test existing integrations.
+- Verify navigation.
+- Test animations.
+- Fix visual inconsistencies.
+- Fix runtime errors.
+- Optimize performance.
+- Run available production build and type checks.
+
+Do not remove functional existing features.
+
+Do not claim implementation is complete if components remain unfinished.
+
+---
+
+## 30. FINAL ACCEPTANCE CRITERIA
+
+The redesign is complete only when:
+
+- Official ChroniqAI branding is used consistently.
+- Electric blue replaces the previous emerald brand accent.
+- The original logo appears correctly throughout the website.
+- The hero is cinematic and visually distinctive.
+- Gravity has a recognizable orbital visual identity.
+- The website has genuine smooth scrolling.
+- Product interfaces are interactive.
+- Major sections include original visual storytelling.
+- The four pillars are visually distinct.
+- The process section uses genuine scroll-driven motion.
+- Case studies are presented professionally.
+- The final CTA reflects the official Earth-horizon branding.
+- Typography is consistent and premium.
+- Animations feel natural and purposeful.
+- All existing integrations work.
+- Desktop and mobile layouts are polished.
+- The production build succeeds.
+- No placeholder visual elements remain.
+- No fabricated business evidence is introduced.
+- The website no longer resembles a generic AI-generated SaaS template.
+
+The final website should communicate:
+
+**ChroniqAI is not another lead generation agency. It is an engineered AI revenue infrastructure company.**
+
+Prioritize exceptional visual craftsmanship, original brand identity, functional interactions, conversion clarity and production-quality engineering.
+
+Start implementing the complete redesign now.

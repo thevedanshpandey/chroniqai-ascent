@@ -8,9 +8,18 @@ export function OrganizationSchema() {
     "@id": "https://chroniqai.com/#organization",
     name: "ChroniqAI",
     url: "https://chroniqai.com",
-    logo: "https://chroniqai.com/logo.png",
-    description: "ChroniqAI Gravity | AI-Powered LinkedIn Client Acquisition for High-Ticket B2B Founders.",
+    logo: "https://chroniqai.com/branding/ChroniqAI%20Transparent%20PNG%20logo.png",
+    description: "ChroniqAI engineers autonomous B2B client acquisition systems and AI revenue infrastructure powered by the Gravity engine—detecting buyer intent signals and booking qualified sales meetings.",
     foundingDate: "2024",
+    knowsAbout: [
+      "AI Revenue Infrastructure",
+      "Autonomous Client Acquisition",
+      "B2B Outbound Systems",
+      "Buyer Intent Intelligence",
+      "B2B Lead Generation",
+      "Sales Pipeline Automation",
+      "Qualified Appointment Setting"
+    ],
     founders: [
       {
         "@type": "Person",
@@ -19,7 +28,7 @@ export function OrganizationSchema() {
         jobTitle: "Founder & CEO",
         url: "https://www.linkedin.com/in/vedansh-pandey/",
         sameAs: "https://www.linkedin.com/in/vedansh-pandey/",
-        description: "Co-creator and architect of ChroniqAI Gravity client acquisition system."
+        description: "Co-founder and architect of ChroniqAI and the Gravity revenue infrastructure engine."
       },
       {
         "@type": "Person",
@@ -28,7 +37,7 @@ export function OrganizationSchema() {
         jobTitle: "Co-Founder",
         url: "https://www.linkedin.com/in/abhayrawat15/",
         sameAs: "https://www.linkedin.com/in/abhayrawat15/",
-        description: "Co-founder of ChroniqAI and client acquisition systems architect."
+        description: "Co-founder of ChroniqAI and B2B client acquisition systems architect."
       }
     ],
     sameAs: [
@@ -38,7 +47,7 @@ export function OrganizationSchema() {
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "ChroniqAI Gravity System",
+      name: "ChroniqAI Revenue Infrastructure",
       itemListElement: [
         {
           "@type": "Offer",
@@ -46,7 +55,7 @@ export function OrganizationSchema() {
             "@type": "SoftwareApplication",
             "@id": "https://chroniqai.com/gravity#software",
             name: "ChroniqAI Gravity",
-            description: "AI-powered LinkedIn client acquisition system for B2B founders with high-ticket offers.",
+            description: "Autonomous B2B client acquisition engine engineered to detect buyer intent and book sales-ready meetings.",
             url: "https://chroniqai.com/gravity"
           }
         }
@@ -78,7 +87,8 @@ export function SoftwareApplicationSchema() {
     },
     offers: {
       "@type": "Offer",
-      price: "Free Strategy Session & Pipeline Audit",
+      name: "Free Strategy Session & Pipeline Audit",
+      price: "0",
       priceCurrency: "USD"
     }
   };
@@ -106,7 +116,7 @@ export function ArticleSchema({
   url,
   datePublished = "2026-07-01",
   authorName = "ChroniqAI Research Lab",
-  image = "https://chroniqai.com/og-image.png"
+  image = "https://chroniqai.com/branding/CHRONIQAI_%20AI%20Revenue%20Infrastructure%20Linkedin%20Cover.png"
 }: ArticleSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
@@ -219,7 +229,7 @@ export function PersonSchema({ name, jobTitle, description, expertise, linkedIn,
     name,
     jobTitle,
     description,
-    url: "https://chroniqai.com/about",
+    url: "https://chroniqai.com/#founder-story",
     worksFor: {
       "@type": "Organization",
       "@id": "https://chroniqai.com/#organization",
@@ -291,7 +301,7 @@ export function WebsiteSchema() {
     "@id": "https://chroniqai.com/#website",
     name: "ChroniqAI",
     url: "https://chroniqai.com",
-    description: "Infrastructure-grade AI systems powering automation, authority, and AI-native visibility",
+    description: "ChroniqAI builds AI revenue infrastructure and autonomous B2B client acquisition systems powered by the Gravity engine.",
     publisher: {
       "@type": "Organization",
       "@id": "https://chroniqai.com/#organization"

@@ -43,7 +43,7 @@ export function PostSchema({ post }: PostSchemaProps) {
       "url": "https://chroniqai.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://chroniqai.com/favicon.ico",
+        "url": "https://chroniqai.com/branding/ChroniqAI%20Transparent%20PNG%20logo.png",
       },
     },
   };
@@ -91,7 +91,7 @@ export function PostSchema({ post }: PostSchemaProps) {
     "@type": "Organization",
     "name": "ChroniqAI",
     "url": "https://chroniqai.com",
-    "logo": "https://chroniqai.com/favicon.ico",
+    "logo": "https://chroniqai.com/branding/ChroniqAI%20Transparent%20PNG%20logo.png",
     "description": "ChroniqAI Gravity — AI-Powered LinkedIn Client Acquisition for High-Ticket B2B Founders.",
     "founders": [
       {

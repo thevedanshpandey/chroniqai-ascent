@@ -1,65 +1,30 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 import { LuxuryButton } from "@/components/ui/luxury-button";
 import { AuditModal } from "@/components/modals/AuditModal";
-import { ArrowRight, CheckCircle2, TrendingUp, Quote, Sparkles } from "lucide-react";
+import { REAL_CASE_STUDIES, type CaseStudyItem } from "@/data/caseStudies";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 
-const caseStudies = [
-  {
-    id: "enterprise-saas",
-    slug: "/case-studies/scalemetrics-devops",
-    client: "ScaleMetrics (B2B Enterprise SaaS)",
-    industry: "DevOps & Cloud Infrastructure",
-    problem: "Outbound sales team was spending 30 hours/week manually prospecting on LinkedIn with sub-1% meeting conversion rates and account restriction warnings.",
-    systemBuilt: "Deployed the ChroniqAI Gravity System. Integrated LinkedIn account warming, buyer intent triggers, and 1-to-1 personalized executive messaging.",
-    results: [
-      "$1.4M ARR Pipeline Created",
-      "22 VP & C-Level Meetings Booked / Month",
-      "19.2% LinkedIn Response Rate (Industry avg is 2-3%)",
-      "80% Sales Rep Time Saved",
-    ],
-    testimonial: "ChroniqAI didn't just give us leads; they built an outbound system that generates qualified executive conversations on LinkedIn every week without adding headcount.",
-    author: "Marcus Vance",
-    role: "VP Revenue, ScaleMetrics",
-  },
-  {
-    id: "cyber-tech",
-    slug: "/case-studies/cybersecurity-enterprise",
-    client: "Aegis Security Systems",
-    industry: "Cybersecurity & Enterprise Infrastructure",
-    problem: "Cybersecurity offer was getting buried under spam InMails sent to CISOs by competing vendors. Sub-1% response rates.",
-    systemBuilt: "Deployed the ChroniqAI Gravity System. Focused on security compliance triggers, hiring alerts, and peer-to-peer technical executive LinkedIn messaging.",
-    results: [
-      "18 Qualified CISO Meetings / Month",
-      "$120,000 Average Deal ACV",
-      "18.4% Response Rate",
-      "3.8x Outbound Reply Lift",
-    ],
-    testimonial: "Before ChroniqAI, getting enterprise CISOs on a call felt impossible. Gravity aligned our outreach with real hiring signals and authentic executive tone.",
-    author: "Elena Rostova",
-    role: "Founder & CEO, Aegis Security",
-  },
-  {
-    id: "ai-saas-platform",
-    slug: "/case-studies/ai-saas-platform",
-    client: "NeuralFlow Platform",
-    industry: "Enterprise AI Analytics",
-    problem: "Manual LinkedIn prospecting was too slow and untargeted, missing enterprise buyers who were actively evaluating data analytics solutions.",
-    systemBuilt: "Deployed the ChroniqAI Gravity System. Automated buyer intent identification and tailored LinkedIn conversations to VP Data and E-commerce leaders.",
-    results: [
-      "20+ Enterprise Demos Booked / Month",
-      "$1.2M Qualified Pipeline in 60 Days",
-      "17.8% Average Response Rate",
-      "54% Reduction in Customer Acquisition Cost",
-    ],
-    testimonial: "Gravity helped us reach decision-makers right when they were expanding their data teams. Our sales reps now spend their days talking to qualified prospects.",
-    author: "Devashish S.",
-    role: "Co-Founder, NeuralFlow",
-  },
-];
+function extractNumber(raw: string): number {
+  const n = Number.parseFloat(raw.split(" ")[0].replace(/,/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function getCaseStudyChartData(cs: CaseStudyItem) {
+  return [
+    { stage: "Accepts", count: extractNumber(cs.accepts) },
+    { stage: "Replies", count: extractNumber(cs.replies) },
+    { stage: "Interested", count: extractNumber(cs.interested) },
+    { stage: "Qualified", count: extractNumber(cs.qualifiedConversations) },
+    { stage: "Meetings", count: extractNumber(cs.meetings) },
+    { stage: "Clients", count: extractNumber(cs.clients) },
+  ];
+}
 
 export default function CaseStudies() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
@@ -67,122 +32,190 @@ export default function CaseStudies() {
   return (
     <PageLayout>
       <SEOHead
-        title="B2B LinkedIn Outbound Case Studies | ChroniqAI Gravity"
-        description="Explore verified case studies, pipeline benchmarks, and client outcomes achieved through ChroniqAI Gravity LinkedIn acquisition system."
+        title="Real Campaigns. Real Results. B2B Case Studies | ChroniqAI Gravity"
+        description="Detailed transparency into 8 verified ChroniqAI Gravity B2B LinkedIn outbound campaigns: exact timelines, milestone progressions, and $18K–$45K+ client revenue outcomes."
         canonical="https://chroniqai.com/case-studies"
-        keywords="B2B LinkedIn client acquisition case studies, Gravity outbound results, high-ticket meeting booking benchmarks"
+        keywords="B2B LinkedIn client acquisition case studies, Gravity outbound results, agency lead generation ROI, real outbound campaign timelines"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "Case Studies", url: "https://chroniqai.com/case-studies" },
+        ]}
       />
 
-      <div className="pt-32 pb-24 relative overflow-hidden">
-        {/* Glow backdrop */}
+      <div className="pt-24 pb-16 sm:pt-32 sm:pb-24 relative overflow-hidden text-left">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] hero-gradient pointer-events-none -z-10" />
 
-        <div className="container mx-auto px-6 lg:px-8 max-w-6xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center space-y-6 mb-20"
+            className="text-center space-y-5 mb-12 sm:mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/80 border border-primary/20 text-xs font-medium text-platinum">
-              <Sparkles size={14} className="text-platinum-glow" />
-              Verified Performance & Hard Metrics
+            <div className="font-mono text-xs tracking-[0.16em] uppercase text-[#53A8FF]">
+              8 Verified Client Acquisition Campaigns
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-luxury text-white tracking-tight leading-[1.1]">
-              Proven System Outcomes
+            <h1 className="text-[clamp(2rem,4.8vw,3.75rem)] font-display font-semibold text-[#F5F7FA] tracking-tight leading-[1.08]">
+              Real Campaigns. Real Results.
+              <span className="block text-platinum-gradient mt-2">
+                From Strangers → Paying Clients
+              </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground font-modern max-w-2xl mx-auto leading-relaxed">
-              We lead with evidence. Here is how B2B companies transformed fragmented sales efforts into predictable revenue infrastructure.
+            <p className="text-[15px] sm:text-xl text-[#9CA9BC] font-sans max-w-2xl mx-auto leading-relaxed">
+              Detailed transparency into our campaigns: verified funnel volumes, sprint timelines, and client revenue outcomes.
             </p>
           </motion.div>
 
-          {/* Case Studies List */}
-          <div className="space-y-16">
-            {caseStudies.map((cs, idx) => (
-              <motion.div
-                key={cs.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="p-8 md:p-12 rounded-2xl border border-glass-border bg-card/70 backdrop-blur-xl relative overflow-hidden group hover:border-primary/50 transition-all"
-              >
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8 pb-6 border-b border-border/60">
-                  <div>
-                    <span className="text-xs font-mono text-platinum uppercase tracking-wider block mb-1">
-                      {cs.industry}
+          {/* 8 Real Case Studies List */}
+          <div className="space-y-8 sm:space-y-12">
+            {REAL_CASE_STUDIES.map((cs, idx) => {
+              const chartData = getCaseStudyChartData(cs);
+              return (
+                <motion.article
+                  key={cs.slug}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.2) }}
+                  className="p-5 sm:p-8 md:p-10 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#080F1C]/90 backdrop-blur-xl relative overflow-hidden hover:border-[#0066FF]/50 transition-all space-y-6 sm:space-y-8"
+                >
+                  {/* Top Header */}
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-[rgba(148,163,184,0.12)]">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="text-xs font-mono text-[#53A8FF] uppercase tracking-wider font-semibold">
+                          Case Study #{cs.number}
+                        </span>
+                        <span className="text-[#69788E]">·</span>
+                        <span className="text-xs font-mono text-[#BFC9D8] inline-flex items-center gap-1.5">
+                          <Clock size={12} className="text-[#53A8FF]" />
+                          Campaign Duration: {cs.duration}
+                        </span>
+                      </div>
+                      <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#F5F7FA]">
+                        {cs.clientType}
+                      </h2>
+                    </div>
+
+                    <span className="font-display text-xl sm:text-2xl font-semibold text-[#53A8FF] shrink-0 tabular-nums">
+                      {cs.revenueOutcome}
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-luxury text-white">
-                      {cs.client}
-                    </h2>
                   </div>
 
-                  <span className="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold">
-                    Verified Revenue Outcome
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
-                  <div className="lg:col-span-7 space-y-6">
-                    <div>
-                      <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-2 text-rose-400">
-                        The Core Bottleneck / Problem
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {cs.problem}
-                      </p>
+                  {/* Visual Funnel Graph + Metric Strip */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div className="lg:col-span-5 rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#050912] p-4 space-y-2">
+                      <div className="flex justify-between font-mono text-[10px]">
+                        <span className="text-[#53A8FF]">VERIFIED CONVERSION FUNNEL</span>
+                        <span className="text-[#69788E] tabular-nums">{cs.prospects} prospects</span>
+                      </div>
+                      <div className="w-full h-[140px]">
+                        <ResponsiveContainer width="100%" height={140}>
+                          <BarChart data={chartData} margin={{ top: 4, right: 6, left: -22, bottom: 0 }}>
+                            <XAxis
+                              dataKey="stage"
+                              tick={{ fill: "#9CA9BC", fontSize: 10, fontFamily: "Geist Mono" }}
+                              axisLine={false}
+                              tickLine={false}
+                            />
+                            <YAxis
+                              tick={{ fill: "#69788E", fontSize: 10, fontFamily: "Geist Mono" }}
+                              axisLine={false}
+                              tickLine={false}
+                            />
+                            <Tooltip
+                              allowEscapeViewBox={{ x: false, y: false }}
+                              wrapperStyle={{ zIndex: 20 }}
+                              contentStyle={{
+                                backgroundColor: "#080F1C",
+                                border: "1px solid rgba(83,168,255,0.35)",
+                                borderRadius: "8px",
+                                fontSize: "11px",
+                                color: "#F5F7FA",
+                              }}
+                            />
+                            <Bar dataKey="count" name="Verified Count" fill="#0066FF" radius={[4, 4, 0, 0]} />
+                          </BarChart>
+                        </ResponsiveContainer>
+                      </div>
                     </div>
 
-                    <div>
-                      <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-2 text-platinum">
-                        The System Built
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {cs.systemBuilt}
-                      </p>
+                    <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {cs.funnelSteps.map((step, sIdx) => {
+                        const isLast = sIdx === cs.funnelSteps.length - 1;
+                        return (
+                          <div
+                            key={step.label}
+                            className={`p-3 rounded-xl border ${
+                              isLast
+                                ? "border-[#0066FF]/50 bg-[#0066FF]/10"
+                                : "border-[rgba(148,163,184,0.12)] bg-[#050912]"
+                            }`}
+                          >
+                            <div className="text-[10px] font-mono text-[#69788E] uppercase truncate">
+                              {step.label}
+                            </div>
+                            <div
+                              className={`text-sm sm:text-base font-display font-semibold mt-0.5 tabular-nums ${
+                                isLast ? "text-[#53A8FF]" : "text-[#F5F7FA]"
+                              }`}
+                            >
+                              {step.value}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 p-6 rounded-xl bg-secondary/40 border border-border/60">
-                    <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <TrendingUp size={16} className="text-emerald-400" />
-                      Measurable System Results
+                  {/* Campaign Timeline & Milestone Progression */}
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-[#53A8FF] flex items-center gap-2">
+                      <Calendar size={14} className="text-[#53A8FF]" />
+                      <span>Campaign Timeline &amp; Milestone Progression</span>
                     </h3>
 
-                    <ul className="space-y-3">
-                      {cs.results.map((res, rIdx) => (
-                        <li key={rIdx} className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2.5">
-                          <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                          <span>{res}</span>
-                        </li>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                      {cs.timeline.map((phase) => (
+                        <div
+                          key={phase.dayRange}
+                          className="p-4 rounded-xl bg-[#050912] border border-[rgba(148,163,184,0.12)] space-y-1.5"
+                        >
+                          <div className="text-xs font-mono text-[#53A8FF] font-semibold">
+                            {phase.dayRange}
+                          </div>
+                          <div className="text-sm font-display text-[#F5F7FA] font-semibold">
+                            {phase.title}
+                          </div>
+                          <p className="text-xs text-[#9CA9BC] font-sans leading-relaxed">
+                            {phase.description}
+                          </p>
+                        </div>
                       ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Testimonial Quote */}
-                <div className="p-6 rounded-xl bg-background/60 border border-border/50 relative">
-                  <Quote size={24} className="text-primary/30 absolute top-4 right-4" />
-                  <p className="text-sm font-luxury italic text-white/90 mb-3 max-w-3xl leading-relaxed">
-                    &ldquo;{cs.testimonial}&rdquo;
-                  </p>
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <div className="text-xs font-mono text-platinum">
-                      <span className="font-bold text-white">{cs.author}</span> — {cs.role}
                     </div>
+                  </div>
+
+                  {/* Footer Link */}
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[rgba(148,163,184,0.1)]">
+                    <span className="text-xs font-mono text-[#69788E]">
+                      {cs.clientType} Client Result
+                    </span>
                     <Link
-                      to={cs.slug}
-                      className="text-xs font-mono text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5 transition-colors"
+                      to={`/case-studies/${cs.slug}`}
+                      className="min-h-[44px] py-2 text-xs font-mono text-[#53A8FF] hover:text-[#F5F7FA] font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
-                      Read Full Case Study & Architecture Breakdown <ArrowRight size={14} />
+                      <span>Read Full Case Study &amp; Conversion Breakdown</span>
+                      <ArrowRight size={14} />
                     </Link>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
 
           {/* Bottom Call to Action */}
@@ -191,22 +224,23 @@ export default function CaseStudies() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-20 p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
+            className="mt-14 sm:mt-20 p-6 sm:p-10 md:p-14 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-gradient-to-b from-[#0D1523] to-[#050912] text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-luxury text-white">
-              Achieve Similar Pipeline Predictability
+            <h2 className="text-2xl sm:text-4xl font-display font-semibold text-[#F5F7FA]">
+              Ready to Turn Cold LinkedIn Prospects Into Paying Retainers?
             </h2>
-            <p className="text-muted-foreground text-base max-w-xl mx-auto leading-relaxed">
-              Book a 45-minute Free Revenue System Audit to analyze your current sales friction and receive a tailored pipeline architecture.
+            <p className="text-[#9CA9BC] text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed font-sans">
+              Book a free strategy session with our founders, Vedansh and Abhay, and get a free pipeline audit tailored to your offer and ICP.
             </p>
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4">
               <LuxuryButton
-                variant="platinum"
+                variant="primary"
                 size="lg"
                 onClick={() => setIsAuditModalOpen(true)}
+                className="w-full sm:w-auto min-h-[48px]"
               >
-                Get My Free Revenue System Audit
-                <ArrowRight size={18} className="ml-2" />
+                <span>Book a Free Strategy Session &amp; Pipeline Audit</span>
+                <ArrowRight size={18} />
               </LuxuryButton>
             </div>
           </motion.div>

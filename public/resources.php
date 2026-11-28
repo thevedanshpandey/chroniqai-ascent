@@ -487,27 +487,9 @@ if (is_array($posts_data) && !empty($posts_data)) {
         </div>';
     }
 } else {
-    // Built-in static catalog if WP offline
     $ssr_list .= '
-        <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(15,23,42,0.6);">
-          <h2 style="font-size: 1.25rem; margin-top: 0;"><a href="/resources/ai-automation-b2b-lead-generation" style="color: #f8fafc; text-decoration: none;">How AI Automation Is Transforming B2B Lead Generation</a></h2>
-          <p style="font-size: 14px; color: #94a3b8;">Discover how AI automation enables hyper-personalized outbound workflows, intent signal tracking, and scalable executive client acquisition.</p>
-          <a href="/resources/ai-automation-b2b-lead-generation" style="color: #38bdf8; font-size: 12px;">Read Guide &rarr;</a>
-        </div>
-        <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(15,23,42,0.6);">
-          <h2 style="font-size: 1.25rem; margin-top: 0;"><a href="/resources/b2b-linkedin-client-acquisition-guide-2026" style="color: #f8fafc; text-decoration: none;">The 2026 Guide to B2B LinkedIn Client Acquisition for High-Ticket Founders</a></h2>
-          <p style="font-size: 14px; color: #94a3b8;">Learn how B2B founders generate qualified high-ticket meetings on LinkedIn in 2026 without pitch-slapping.</p>
-          <a href="/resources/b2b-linkedin-client-acquisition-guide-2026" style="color: #38bdf8; font-size: 12px;">Read Guide &rarr;</a>
-        </div>
-        <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(15,23,42,0.6);">
-          <h2 style="font-size: 1.25rem; margin-top: 0;"><a href="/resources/b2b-linkedin-account-safety-limits-2026" style="color: #f8fafc; text-decoration: none;">LinkedIn Account Safety &amp; Daily Action Limits: The 2026 Founder Guide</a></h2>
-          <p style="font-size: 14px; color: #94a3b8;">The definitive guide to LinkedIn daily safety caps, browser fingerprinting, and residential proxies.</p>
-          <a href="/resources/b2b-linkedin-account-safety-limits-2026" style="color: #38bdf8; font-size: 12px;">Read Guide &rarr;</a>
-        </div>
-        <div style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(15,23,42,0.6);">
-          <h2 style="font-size: 1.25rem; margin-top: 0;"><a href="/resources/executive-buyer-intent-signals-playbook" style="color: #f8fafc; text-decoration: none;">Buyer Intent Signals &amp; Account Triggers: Reach Prospects at the Perfect Moment</a></h2>
-          <p style="font-size: 14px; color: #94a3b8;">Stop guessing who wants your product. Learn how to monitor hiring spikes, technology migrations, and funding rounds.</p>
-          <a href="/resources/executive-buyer-intent-signals-playbook" style="color: #38bdf8; font-size: 12px;">Read Guide &rarr;</a>
+        <div style="grid-column: 1 / -1; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 28px; background: rgba(15,23,42,0.6); text-align: center;">
+          <p style="font-size: 14px; color: #94a3b8; margin: 0;">Loading published resources from ChroniqAI CMS...</p>
         </div>
     ';
 }

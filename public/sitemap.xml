@@ -14,9 +14,51 @@
   </url>
   <url>
     <loc>https://chroniqai.com/resources</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/1-million-linkedin-dms-framework</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/human-first-vs-ai-only-linkedin-outreach</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/linkedin-client-acquisition-system</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/6-ai-agents-for-linkedin-prospecting</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/founder-pipeline-map</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/linkedin-outreach-guide-for-founders</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/resources/6-step-linkedin-cash-printing-system</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chroniqai.com/resources/ai-automation-b2b-lead-generation</loc>
@@ -25,44 +67,56 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/resources/b2b-linkedin-client-acquisition-guide-2026</loc>
-    <lastmod>2026-07-29</lastmod>
+    <loc>https://chroniqai.com/case-studies</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/resources/b2b-linkedin-account-safety-limits-2026</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://chroniqai.com/case-studies/performance-marketing-agency-25k-linkedin-outbound</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/resources/executive-buyer-intent-signals-playbook</loc>
-    <lastmod>2026-07-25</lastmod>
+    <loc>https://chroniqai.com/case-studies/content-marketing-agency-18k-linkedin-client-acquisition</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/case-studies</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://chroniqai.com/case-studies/scalemetrics-devops</loc>
-    <lastmod>2026-07-29</lastmod>
+    <loc>https://chroniqai.com/case-studies/digital-marketing-agency-23k-b2b-pipeline</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/case-studies/cybersecurity-enterprise</loc>
-    <lastmod>2026-07-29</lastmod>
+    <loc>https://chroniqai.com/case-studies/performance-marketing-ecommerce-27k-linkedin-meetings</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chroniqai.com/case-studies/ai-saas-platform</loc>
-    <lastmod>2026-07-29</lastmod>
+    <loc>https://chroniqai.com/case-studies/ai-creative-marketing-agency-45k-linkedin-scale</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/case-studies/gtm-agency-29k-mrr-b2b-saas-outbound</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/case-studies/b2b-lead-gen-agency-34k-mrr-linkedin-system</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chroniqai.com/case-studies/linkedin-personal-branding-agency-19k-mrr-18-days</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

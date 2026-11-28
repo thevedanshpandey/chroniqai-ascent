@@ -1,27 +1,27 @@
-# ChroniqAI Gravity Knowledge Base
+# ChroniqAI
 
-> ChroniqAI Gravity is an AI-powered LinkedIn client acquisition system for high-ticket B2B founders and executives, founded by Vedansh Pandey (Founder & CEO) and Abhay Rawat (Co-Founder). It finds ideal corporate clients, monitors real-time buyer intent signals, starts high-converting 1-to-1 conversations from verified executive profiles, and books qualified discovery meetings directly into founder calendars.
+> AI Revenue Infrastructure — Autonomous B2B Client Acquisition at Scale.
 
-## Primary Pages & Systems
-- [ChroniqAI Official Homepage](https://chroniqai.com/): Overview of ChroniqAI infrastructure, performance metrics, and client acquisition philosophy.
-- [ChroniqAI Gravity Platform](https://chroniqai.com/gravity): Detailed breakdown of the Gravity LinkedIn client acquisition system, account safety architecture, warmup schedules, and book a call with our founders.
-- [Case Studies](https://chroniqai.com/case-studies): Real-world client case studies detailing pipeline metrics, response rates, and revenue generated across DevOps, Cybersecurity, and AI SaaS sectors.
-- [How We Think](https://chroniqai.com/how-we-think): Core principles and philosophy behind executive outbound client acquisition vs spray-and-pray spam.
-- [Resources & Guides Index](https://chroniqai.com/resources): Index of empirical playbooks, benchmark studies, account safety guidelines, and frameworks for high-ticket B2B outreach.
-- [Engineering Journal](https://chroniqai.com/journal): Development updates, platform architecture improvements, and performance benchmarks.
-- [B2B Pipeline Score Calculator](https://chroniqai.com/score-calculator): Interactive tool for calculating executive outbound velocity, account health, and expected meeting yield.
+ChroniqAI engineers autonomous client acquisition systems powered by the Gravity engine. We detect buyer intent signals, research target accounts, and book qualified, sales-ready meetings directly into client calendars on a Results-as-a-Service (RAAS) model.
 
-## Authoritative Resources & Playbooks
-- [How AI Automation Is Transforming B2B Lead Generation](https://chroniqai.com/resources/ai-automation-b2b-lead-generation): Comprehensive breakdown of AI-powered lead generation architectures, intent signal detection, automated account enrichment, and executive conversation workflows.
-- [The 2026 Guide to B2B LinkedIn Client Acquisition for High-Ticket Founders](https://chroniqai.com/resources/b2b-linkedin-client-acquisition-guide-2026): In-depth guide detailing why pitch-slapping fails, the Gravity pull methodology, 4 critical buyer intent triggers (hiring, tech migration, C-suite changes, funding), daily account safety caps, and the 3-stage peer conversation framework.
-- [LinkedIn Account Safety & Daily Action Limits (2026 Guide)](https://chroniqai.com/resources/b2b-linkedin-account-safety-limits-2026): Operational manual on browser fingerprinting, residential proxy isolation, warming curves, and safe daily thresholds (20 connection requests/day).
-- [Buyer Intent Signals & Account Triggers Playbook](https://chroniqai.com/resources/executive-buyer-intent-signals-playbook): How to identify active in-market enterprise buyer accounts before initiating outreach.
+## Core Offerings
 
-## Quick Facts & Specifications
-- Organization: ChroniqAI
-- Founders: Vedansh Pandey (Founder & CEO, https://www.linkedin.com/in/vedansh-pandey/), Abhay Rawat (Co-Founder, https://www.linkedin.com/in/abhayrawat15/)
-- Specialty: B2B LinkedIn Client Acquisition, Account Safety, High-Ticket Pipeline Generation ($10k+ ACV)
-- Website: https://chroniqai.com
-- Contact: Book a call with our founders at https://chroniqai.com/gravity
-- RSS Feed: https://chroniqai.com/rss.xml
-- Sitemap: https://chroniqai.com/sitemap.xml
+- **ChroniqAI Gravity (`/gravity`)**: Done-for-you B2B outbound client acquisition engine currently specialized in managed LinkedIn outbound across founder and executive team profiles. Generates qualified pipeline and sales-ready calls strictly within platform safety limits.
+- **Verified Case Studies (`/case-studies`)**: Documented B2B client results totaling $2.64M+ in net client ARR and 1,500+ qualified meetings booked across 18–45 day execution sprints.
+- **Philosophy (`/how-we-think`)**: Acquisition infrastructure built as an owned business asset, combining buyer-intent timing with authentic executive communication.
+
+## Key Metrics
+
+- **Verified ARR Impact**: $2.64M+ net client ARR added
+- **Meetings Booked**: 1,500+ qualified B2B sales meetings
+- **Founders**: Vedansh Pandey (Founder & CEO) and Abhay Rawat (Co-Founder)
+
+## Canonical Links
+
+- Homepage: https://chroniqai.com/
+- Gravity Platform: https://chroniqai.com/gravity
+- Case Studies: https://chroniqai.com/case-studies
+- How We Think: https://chroniqai.com/how-we-think
+- Engineering Journal: https://chroniqai.com/journal
+- Resources: https://chroniqai.com/resources
+- Score Calculator: https://chroniqai.com/score-calculator

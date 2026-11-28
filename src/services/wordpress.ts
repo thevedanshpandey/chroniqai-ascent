@@ -4,11 +4,6 @@ import {
   ResourceFAQ,
   PostSeoData,
 } from "@/data/resources/types";
-import {
-  RESOURCE_POSTS,
-  getPostBySlug as getLocalPostBySlug,
-  getAllCategories as getLocalCategories,
-} from "@/data/resources/posts";
 
 // Headless WordPress API Configuration
 export const WP_API_BASE = "https://cms.chroniqai.com/wp-json/wp/v2";
@@ -500,7 +495,7 @@ export async function fetchWordPressPosts(options?: {
     }
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000); // 6s timeout
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     const res = await fetch(url.toString(), {
       signal: controller.signal,
@@ -520,35 +515,15 @@ export async function fetchWordPressPosts(options?: {
     }
 
     const transformedPosts = rawPosts.map(transformWordPressPost);
+    setInCache(cacheKey, transformedPosts);
 
-    // If WordPress has zero posts (new installation), merge local showcase posts
-    const finalPosts =
-      transformedPosts.length > 0 ? transformedPosts : RESOURCE_POSTS;
-
-    setInCache(cacheKey, finalPosts);
-    return { posts: finalPosts, isFromWp: transformedPosts.length > 0 };
+    return { posts: transformedPosts, isFromWp: true };
   } catch (err: unknown) {
     const errorMessage =
       err instanceof Error ? err.message : "WordPress API unreachable";
 
-    let fallbackPosts = [...RESOURCE_POSTS];
-    if (options?.search) {
-      const q = options.search.toLowerCase();
-      fallbackPosts = fallbackPosts.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.tldr.toLowerCase().includes(q) ||
-          p.metaDescription.toLowerCase().includes(q)
-      );
-    }
-    if (options?.category && options.category !== "All") {
-      fallbackPosts = fallbackPosts.filter(
-        (p) => p.category.toLowerCase() === options.category?.toLowerCase()
-      );
-    }
-
     return {
-      posts: fallbackPosts,
+      posts: [],
       isFromWp: false,
       error: errorMessage,
     };
@@ -556,7 +531,7 @@ export async function fetchWordPressPosts(options?: {
 }
 
 /**
- * Fetches a single post by slug from WordPress REST API, with fallback.
+ * Fetches a single post by slug from WordPress REST API.
  */
 export async function fetchWordPressPostBySlug(
   slug: string
@@ -581,7 +556,7 @@ export async function fetchWordPressPostBySlug(
     url.searchParams.set("_embed", "1");
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     const res = await fetch(url.toString(), {
       signal: controller.signal,
@@ -602,16 +577,14 @@ export async function fetchWordPressPostBySlug(
       return { post: transformed, isFromWp: true };
     }
   } catch {
-    // Silently fallback to local catalog
+    // Return undefined if post not found or unreachable
   }
 
-  // Fallback to local catalog
-  const localPost = getLocalPostBySlug(slug);
-  return { post: localPost, isFromWp: false };
+  return { post: undefined, isFromWp: false };
 }
 
 /**
- * Fetches all categories from WordPress REST API, with fallback.
+ * Fetches all categories from WordPress REST API.
  */
 export async function fetchWordPressCategories(): Promise<string[]> {
   const cacheKey = "categories";
@@ -621,7 +594,7 @@ export async function fetchWordPressCategories(): Promise<string[]> {
   try {
     const url = `${WP_API_BASE}/categories?per_page=50`;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     const res = await fetch(url, { signal: controller.signal });
     clearTimeout(timeoutId);
@@ -632,16 +605,14 @@ export async function fetchWordPressCategories(): Promise<string[]> {
         const catNames = cats
           .filter((c) => c.name && (c.count === undefined || c.count > 0))
           .map((c) => decodeHtmlEntities(c.name || ""));
-        const merged = Array.from(
-          new Set(["All", ...catNames, ...getLocalCategories().slice(1)])
-        );
+        const merged = Array.from(new Set(["All", ...catNames]));
         setInCache(cacheKey, merged);
         return merged;
       }
     }
   } catch {
-    // Silently fallback
+    // Return default All category
   }
 
-  return getLocalCategories();
+  return ["All"];
 }

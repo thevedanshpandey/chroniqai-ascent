@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 
 const sections = [
   {
@@ -86,20 +88,32 @@ We are not liable for indirect, incidental, special, consequential, or punitive 
 export default function Terms() {
   return (
     <PageLayout>
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <SEOHead
+        title="Terms of Service — ChroniqAI"
+        description="ChroniqAI Terms of Service governing AI automation infrastructure, Gravity LinkedIn acquisition services, intellectual property, and client agreements."
+        canonical="https://chroniqai.com/terms"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "Terms of Service", url: "https://chroniqai.com/terms" },
+        ]}
+      />
+
+      <section className="relative pt-24 pb-12 sm:pt-32 sm:pb-20 overflow-hidden">
         <div className="absolute inset-0 hero-gradient" />
         
-        <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-4xl mx-auto"
           >
-            <p className="font-luxury text-sm text-platinum/70 tracking-[0.3em] uppercase mb-6 text-center">
+            <p className="font-luxury text-sm text-platinum/70 tracking-[0.3em] uppercase mb-4 sm:mb-6 text-center">
               Legal
             </p>
-            <h1 className="font-luxury text-4xl md:text-5xl font-semibold text-foreground leading-tight mb-6 text-center">
+            <h1 className="font-luxury text-[clamp(2rem,4.5vw,3rem)] font-semibold text-foreground leading-tight mb-4 sm:mb-6 text-center">
               Terms of Service
             </h1>
             <p className="font-modern text-muted-foreground text-center mb-4">
@@ -109,8 +123,8 @@ export default function Terms() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="container mx-auto px-6 lg:px-8">
+      <section className="py-12 lg:py-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0 }}
@@ -130,9 +144,9 @@ export default function Terms() {
               ))}
 
               <div className="pt-8 border-t border-border/30">
-                <p className="font-modern text-sm text-muted-foreground">
+                <p className="font-modern text-[15px] sm:text-sm text-muted-foreground">
                   Questions about these terms? Contact us at{" "}
-                  <a href="mailto:legal@chroniqai.com" className="text-platinum hover:underline">
+                  <a href="mailto:legal@chroniqai.com" className="text-platinum hover:underline inline-flex items-center min-h-[44px]">
                     legal@chroniqai.com
                   </a>
                 </p>

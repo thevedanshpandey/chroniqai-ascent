@@ -158,8 +158,8 @@ export function PostCTA({
           ? `Free resource: ${postTitle || "Resource Guide"}`
           : `Get the free ${postTitle || "Resource Guide"}`
       }
-      className={`rounded-2xl border bg-gradient-to-b from-card/95 via-card/75 to-card/95 backdrop-blur-xl p-6 sm:p-8 md:p-10 relative overflow-hidden text-left shadow-2xl transition-all ${
-        isTopGate ? "mb-12" : "my-12"
+      className={`rounded-2xl border bg-gradient-to-b from-card/95 via-card/75 to-card/95 backdrop-blur-xl p-5 sm:p-8 md:p-10 relative overflow-hidden text-left shadow-2xl transition-all ${
+        isTopGate ? "mb-10 sm:mb-12" : "my-10 sm:my-12"
       } ${
         unlockedLink
           ? "border-emerald-500/40 ring-1 ring-emerald-500/20"
@@ -272,7 +272,7 @@ export function PostCTA({
                   <button
                     type="button"
                     onClick={handleScrollToArticle}
-                    className="text-xs font-mono text-platinum hover:text-white flex items-center justify-center gap-1.5 mx-auto transition-colors cursor-pointer"
+                    className="min-h-[44px] px-2 text-xs font-mono text-platinum hover:text-white flex items-center justify-center gap-1.5 mx-auto transition-colors cursor-pointer"
                   >
                     <span>Continue to article</span>
                     <ArrowDown size={12} />
@@ -281,7 +281,7 @@ export function PostCTA({
                 <button
                   type="button"
                   onClick={onBookCallClick}
-                  className="text-xs text-muted-foreground hover:text-white flex items-center justify-center gap-1 mx-auto transition-colors cursor-pointer"
+                  className="min-h-[44px] px-2 text-xs text-muted-foreground hover:text-white flex items-center justify-center gap-1 mx-auto transition-colors cursor-pointer"
                 >
                   <span>Need help scaling this? Book a Free Strategy Session With Our Founders</span>
                   <ArrowRight size={12} />
@@ -344,7 +344,7 @@ export function PostCTA({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
-                    className={`w-full px-3.5 py-2.5 text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
+                    className={`w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
                       nameError
                         ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/40"
                         : "border-border/80 focus:border-platinum focus:ring-1 focus:ring-platinum/30"
@@ -375,7 +375,7 @@ export function PostCTA({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
-                    className={`w-full px-3.5 py-2.5 text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
+                    className={`w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
                       emailError
                         ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/40"
                         : "border-border/80 focus:border-platinum focus:ring-1 focus:ring-platinum/30"
@@ -406,7 +406,7 @@ export function PostCTA({
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     onBlur={() => setTouched((prev) => ({ ...prev, website: true }))}
-                    className={`w-full px-3.5 py-2.5 text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
+                    className={`w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-xs rounded-lg bg-background/80 border text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-colors ${
                       websiteError
                         ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/40"
                         : "border-border/80 focus:border-platinum focus:ring-1 focus:ring-platinum/30"
@@ -439,7 +439,7 @@ export function PostCTA({
                   variant="platinum"
                   size="sm"
                   disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 py-2.5"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5"
                 >
                   {isSubmitting ? (
                     <>
@@ -465,7 +465,7 @@ export function PostCTA({
                     <button
                       type="button"
                       onClick={handleScrollToArticle}
-                      className="text-xs font-mono text-muted-foreground hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
+                      className="min-h-[44px] px-3 text-xs font-mono text-muted-foreground hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
                     >
                       Skip to article &darr;
                     </button>

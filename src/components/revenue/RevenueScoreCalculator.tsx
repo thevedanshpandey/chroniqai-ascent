@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, AlertTriangle, ArrowRight, RefreshCw, BarChart2, ShieldAlert, Sparkles, Building2, Users, Target, Send, MessageSquare } from "lucide-react";
+import { CheckCircle2, AlertTriangle, ArrowRight, RefreshCw, BarChart2, ShieldAlert, Building2, Users, Target, Send, MessageSquare } from "lucide-react";
 import { LuxuryButton } from "@/components/ui/luxury-button";
 
 interface QuestionOption {
@@ -149,26 +149,25 @@ export function RevenueScoreCalculator({ onOpenAudit }: RevenueScoreCalculatorPr
   const weaknesses = getWeaknesses();
 
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-2xl border border-glass-border bg-card/90 p-6 md:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+    <div className="w-full max-w-4xl mx-auto rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#080F1C] p-5 sm:p-6 md:p-10 shadow-[0_28px_72px_-18px_rgba(0,0,0,0.85)] relative overflow-hidden">
       {/* Top Banner */}
-      <div className="flex items-center justify-between gap-4 mb-8 pb-6 border-b border-border/50">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-[rgba(148,163,184,0.12)]">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/80 border border-primary/20 mb-2 text-xs font-medium text-platinum">
-            <Sparkles size={13} className="text-platinum-glow" />
+          <div className="font-mono text-xs tracking-[0.14em] uppercase text-[#53A8FF] mb-1.5">
             Interactive Diagnostic Tool
           </div>
-          <h3 className="text-2xl md:text-3xl font-luxury text-white">
+          <h1 className="text-2xl md:text-3xl font-display font-semibold text-[#F5F7FA]">
             Revenue System Score Calculator
-          </h3>
-          <p className="text-muted-foreground text-sm mt-1">
+          </h1>
+          <p className="text-[#9CA9BC] text-sm mt-1">
             Evaluate your revenue infrastructure maturity across 6 key engineering dimensions.
           </p>
         </div>
 
         {isCalculated && (
-          <LuxuryButton variant="outline" size="sm" onClick={handleReset} className="shrink-0">
-            <RefreshCw size={14} className="mr-2" />
-            Retake Audit
+          <LuxuryButton variant="outline" size="sm" onClick={handleReset} className="shrink-0 min-h-[44px] self-start sm:self-center">
+            <RefreshCw size={14} className="mr-1.5" />
+            <span>Retake Audit</span>
           </LuxuryButton>
         )}
       </div>
@@ -177,13 +176,13 @@ export function RevenueScoreCalculator({ onOpenAudit }: RevenueScoreCalculatorPr
         <div>
           {/* Progress Bar */}
           <div className="mb-8">
-            <div className="flex justify-between items-center text-xs text-muted-foreground mb-2">
-              <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
-              <span className="font-mono text-platinum">{Math.round(((currentQuestionIndex + 1) / questions.length) * 100)}% Complete</span>
+            <div className="flex justify-between items-center text-xs text-[#9CA9BC] mb-2">
+              <span className="font-mono">Question {currentQuestionIndex + 1} of {questions.length}</span>
+              <span className="font-mono text-[#53A8FF] tabular-nums">{Math.round(((currentQuestionIndex + 1) / questions.length) * 100)}% Complete</span>
             </div>
-            <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-[#050912] rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-platinum"
+                className="h-full bg-gradient-to-r from-[#0066FF] to-[#53A8FF]"
                 initial={{ width: 0 }}
                 animate={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
                 transition={{ duration: 0.3 }}
@@ -195,38 +194,39 @@ export function RevenueScoreCalculator({ onOpenAudit }: RevenueScoreCalculatorPr
           <AnimatePresence mode="wait">
             <motion.div
               key={currentQuestion.id}
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.22 }}
               className="space-y-6"
             >
               <div>
-                <h4 className="text-xl font-semibold text-white flex items-center gap-3">
-                  <currentQuestion.icon className="text-platinum-glow shrink-0" size={22} />
-                  {currentQuestion.title}
+                <h4 className="text-xl font-display font-semibold text-[#F5F7FA] flex items-center gap-3">
+                  <currentQuestion.icon className="text-[#53A8FF] shrink-0" size={22} />
+                  <span>{currentQuestion.title}</span>
                 </h4>
-                <p className="text-muted-foreground text-sm mt-1">{currentQuestion.subtitle}</p>
+                <p className="text-[#9CA9BC] text-sm mt-1">{currentQuestion.subtitle}</p>
               </div>
 
               <div className="grid grid-cols-1 gap-3">
                 {currentQuestion.options.map((option, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => handleSelectOption(option)}
-                    className="p-4 rounded-xl border border-glass-border bg-secondary/30 hover:bg-secondary/70 hover:border-primary/50 text-left transition-all duration-200 group flex items-center justify-between"
+                    className="p-4 min-h-[48px] rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#050912] hover:bg-[#0D1523] hover:border-[#0066FF]/60 text-left transition-all duration-150 group flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div>
-                      <div className="text-sm font-medium text-foreground group-hover:text-white">
+                      <div className="text-[15px] sm:text-sm font-medium text-[#F5F7FA] group-hover:text-white">
                         {option.label}
                       </div>
                       {option.sublabel && (
-                        <div className="text-xs text-muted-foreground mt-0.5">
+                        <div className="text-xs text-[#9CA9BC] mt-0.5">
                           {option.sublabel}
                         </div>
                       )}
                     </div>
-                    <ArrowRight size={16} className="text-muted-foreground group-hover:text-platinum group-hover:translate-x-1 transition-all" />
+                    <ArrowRight size={16} className="text-[#69788E] group-hover:text-[#53A8FF] group-hover:translate-x-1 transition-all shrink-0" />
                   </button>
                 ))}
               </div>
@@ -238,20 +238,20 @@ export function RevenueScoreCalculator({ onOpenAudit }: RevenueScoreCalculatorPr
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.35 }}
           className="space-y-8"
         >
           {/* Score Header */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center p-6 rounded-xl bg-secondary/40 border border-glass-border">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center p-6 rounded-xl bg-[#050912] border border-[rgba(148,163,184,0.14)]">
             <div className="text-center md:text-left">
-              <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-1">
+              <div className="text-xs font-mono text-[#69788E] uppercase tracking-wider mb-1">
                 Your Revenue Infrastructure Score
               </div>
               <div className="flex items-baseline gap-2 justify-center md:justify-start">
-                <span className="text-5xl md:text-6xl font-luxury font-bold text-platinum-gradient">
+                <span className="text-5xl md:text-6xl font-display font-bold text-[#53A8FF] tabular-nums">
                   {score}
                 </span>
-                <span className="text-xl text-muted-foreground font-mono">/100</span>
+                <span className="text-xl text-[#69788E] font-mono">/100</span>
               </div>
             </div>
 

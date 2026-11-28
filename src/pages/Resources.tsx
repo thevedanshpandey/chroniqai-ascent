@@ -3,15 +3,14 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 import { LuxuryButton } from "@/components/ui/luxury-button";
 import { AuditModal } from "@/components/modals/AuditModal";
 import {
-  BookOpen,
   Search,
   Clock,
   Calendar,
   ArrowRight,
-  Sparkles,
   X,
   RefreshCw,
   Layers,
@@ -20,17 +19,15 @@ import { ResourcePost } from "@/data/resources/types";
 import {
   fetchWordPressPosts,
   fetchWordPressCategories,
-  WP_API_BASE,
 } from "@/services/wordpress";
-import { RESOURCE_POSTS, getAllCategories as getLocalCategories } from "@/data/resources/posts";
 
 export default function Resources() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const [posts, setPosts] = useState<ResourcePost[]>(RESOURCE_POSTS);
-  const [categories, setCategories] = useState<string[]>(getLocalCategories());
+  const [posts, setPosts] = useState<ResourcePost[]>([]);
+  const [categories, setCategories] = useState<string[]>(["All"]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isFromWordPress, setIsFromWordPress] = useState<boolean>(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -44,9 +41,7 @@ export default function Resources() {
         fetchWordPressCategories(),
       ]);
 
-      if (postsResult.posts && postsResult.posts.length > 0) {
-        setPosts(postsResult.posts);
-      }
+      setPosts(postsResult.posts || []);
       if (catsResult && catsResult.length > 0) {
         setCategories(catsResult);
       }
@@ -90,40 +85,41 @@ export default function Resources() {
         description="Explore in-depth playbooks, benchmark studies, account safety guides, and frameworks for high-ticket B2B LinkedIn client acquisition."
         canonical="https://chroniqai.com/resources"
       />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "Resources", url: "https://chroniqai.com/resources" },
+        ]}
+      />
 
-      <div className="pt-32 pb-24 relative overflow-hidden text-left">
+      <div className="pt-24 pb-16 sm:pt-32 sm:pb-24 relative overflow-hidden text-left">
         {/* Glow backdrop */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] hero-gradient pointer-events-none -z-10" />
 
-        <div className="container mx-auto px-6 lg:px-8 max-w-6xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center space-y-6 mb-16"
+            className="text-center space-y-5 mb-12 sm:mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/80 border border-primary/20 text-xs font-medium text-platinum">
-              <BookOpen size={14} className="text-platinum-glow" />
-              <span>Empirical Data, Playbooks & Architecture</span>
-              {isFromWordPress && (
-                <span className="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono border border-emerald-500/30">
-                  Headless CMS Active
-                </span>
-              )}
+            <div className="font-mono text-xs tracking-[0.16em] uppercase text-[#53A8FF]">
+              Empirical Data, Playbooks &amp; Architecture
+              {isFromWordPress ? " · Headless CMS Active" : ""}
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-luxury text-white tracking-tight leading-[1.1]">
+            <h1 className="text-[clamp(2rem,5vw,4.25rem)] font-display font-semibold text-[#F5F7FA] tracking-tight leading-[1.08]">
               ChroniqAI Resources
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground font-modern max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[15px] sm:text-xl text-[#9CA9BC] font-sans max-w-2xl mx-auto leading-relaxed">
               Step-by-step guides, safety benchmarks, and tactical playbooks to acquire high-ticket B2B clients on LinkedIn.
             </p>
           </motion.div>
 
           {/* Search & Category Filter Bar */}
-          <div className="mb-12 space-y-6">
+          <div className="mb-10 sm:mb-12 space-y-6">
             <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
               {/* Search input */}
               <div className="relative flex-1 max-w-md">
@@ -136,12 +132,13 @@ export default function Resources() {
                   placeholder="Search guides, intent signals, safety rules..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-card/80 border border-glass-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-platinum transition-colors"
+                  className="w-full min-h-[44px] pl-10 pr-11 py-2.5 rounded-xl bg-card/80 border border-glass-border text-foreground placeholder:text-muted-foreground text-base sm:text-sm focus:outline-none focus:border-platinum transition-colors"
                 />
                 {searchQuery && (
                   <button
+                    type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-white"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-muted-foreground hover:text-white"
                     aria-label="Clear search"
                   >
                     <X size={16} />
@@ -149,16 +146,17 @@ export default function Resources() {
                 )}
               </div>
 
-              {/* Category Pills */}
+              {/* Category Filters */}
               <div className="flex flex-wrap items-center gap-2">
                 {categories.map((cat) => (
                   <button
                     key={cat}
+                    type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-mono transition-all duration-150 cursor-pointer ${
                       selectedCategory.toLowerCase() === cat.toLowerCase()
-                        ? "bg-platinum text-background font-semibold shadow-md"
-                        : "bg-secondary/60 text-muted-foreground hover:text-white hover:bg-secondary border border-border/50"
+                        ? "bg-[#0066FF] text-[#F5F7FA] font-semibold"
+                        : "bg-[#080F1C] text-[#9CA9BC] hover:text-[#F5F7FA] hover:bg-[#0D1523] border border-[rgba(148,163,184,0.16)]"
                     }`}
                   >
                     {cat}
@@ -194,21 +192,25 @@ export default function Resources() {
             <div className="p-12 text-center rounded-2xl border border-glass-border bg-card/40 my-8 space-y-4">
               <Layers size={36} className="text-muted-foreground/60 mx-auto" />
               <p className="text-muted-foreground text-base">
-                No guides found matching &quot;{searchQuery || selectedCategory}&quot;.
+                {fetchError
+                  ? "Unable to load resources right now. Please try refreshing."
+                  : `No guides found matching "${searchQuery || selectedCategory}".`}
               </p>
-              <div className="flex justify-center gap-3">
+              <div className="flex flex-wrap justify-center gap-3">
                 <button
+                  type="button"
                   onClick={() => {
                     setSearchQuery("");
                     setSelectedCategory("All");
                   }}
-                  className="px-4 py-2 rounded-lg bg-secondary text-xs font-mono text-platinum hover:text-white border border-border transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg bg-secondary text-xs font-mono text-platinum hover:text-white border border-border transition-colors"
                 >
                   Clear all filters
                 </button>
                 <button
+                  type="button"
                   onClick={loadData}
-                  className="px-4 py-2 rounded-lg bg-secondary/50 text-xs font-mono text-muted-foreground hover:text-white border border-border/50 flex items-center gap-1.5 transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg bg-secondary/50 text-xs font-mono text-muted-foreground hover:text-white border border-border/50 flex items-center gap-1.5 transition-colors"
                 >
                   <RefreshCw size={12} />
                   <span>Sync with CMS</span>
@@ -302,19 +304,20 @@ export default function Resources() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-20 p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
+            className="mt-14 sm:mt-20 p-6 sm:p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-luxury text-white">
+            <h2 className="text-2xl sm:text-4xl font-luxury text-white">
               Want These Outbound Systems Deployed For You?
             </h2>
-            <p className="text-muted-foreground text-base max-w-xl mx-auto leading-relaxed font-modern">
+            <p className="text-muted-foreground text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed font-modern">
               Book a free strategy session with our founders to get a free pipeline audit and see how ChroniqAI Gravity fills your calendar with qualified B2B decision-makers.
             </p>
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4">
               <LuxuryButton
                 variant="platinum"
                 size="lg"
                 onClick={() => setIsAuditModalOpen(true)}
+                className="w-full sm:w-auto min-h-[48px]"
               >
                 Book a Free Strategy Session & Pipeline Audit
                 <ArrowRight size={18} className="ml-2" />

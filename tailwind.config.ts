@@ -9,15 +9,23 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "1rem",
+        sm: "1.5rem",
+        lg: "2rem",
+      },
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       fontFamily: {
-        luxury: ['"Playfair Display"', 'serif'],
-        modern: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Geist"', "system-ui", "sans-serif"],
+        sans: ['"Geist"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"Geist Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        // Compatibility aliases for existing sub-pages
+        luxury: ['"Space Grotesk"', '"Geist"', "system-ui", "sans-serif"],
+        modern: ['"Geist"', "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -63,6 +71,18 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // ChroniqAI Project Gravity Refined Palette
+        void: "#05080F",
+        space: "#080D16",
+        navy: "#080D16",
+        elevated: "#0C1320",
+        surface: "#111C2C",
+        "chroniq-blue": "#0066FF",
+        "atmospheric-blue": "#4295FF",
+        "deep-blue": "#003DB8",
+        "lunar-white": "#F5F7FA",
+        "metallic-silver": "#A0AEC0",
+        // Semantic aliases preserved for existing components
         platinum: "hsl(var(--platinum))",
         "platinum-glow": "hsl(var(--platinum-glow))",
         obsidian: "hsl(var(--obsidian))",
@@ -85,20 +105,12 @@ export default {
           to: { height: "0" },
         },
         "fade-in": {
-          from: { opacity: "0", transform: "translateY(20px)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
-        "fade-in-up": {
-          from: { opacity: "0", transform: "translateY(40px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "glow-pulse": {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.8" },
-        },
-        "slide-in-right": {
-          from: { opacity: "0", transform: "translateX(20px)" },
-          to: { opacity: "1", transform: "translateX(0)" },
+        "orbit-spin": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
@@ -108,15 +120,13 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.6s ease-out forwards",
-        "fade-in-up": "fade-in-up 0.8s ease-out forwards",
-        "glow-pulse": "glow-pulse 3s ease-in-out infinite",
-        "slide-in-right": "slide-in-right 0.5s ease-out forwards",
-        shimmer: "shimmer 2s linear infinite",
+        "fade-in": "fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "orbit-spin": "orbit-spin 28s linear infinite",
+        shimmer: "shimmer 2.4s linear infinite",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "hero-glow": "radial-gradient(ellipse 80% 50% at 50% -20%, hsl(220 15% 20% / 0.3) 0%, transparent 100%)",
+        "hero-glow": "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 102, 255, 0.22) 0%, transparent 72%)",
       },
     },
   },

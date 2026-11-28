@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 
 const sections = [
   {
@@ -112,26 +114,38 @@ You can control cookies through your browser settings. Disabling cookies may aff
 export default function Privacy() {
   return (
     <PageLayout>
-      <section className="relative pt-32 pb-20 overflow-hidden">
+      <SEOHead
+        title="Privacy Policy — ChroniqAI"
+        description="ChroniqAI Privacy Policy explaining how we collect, process, encrypt, and protect client and visitor data across our AI revenue infrastructure."
+        canonical="https://chroniqai.com/privacy"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "Privacy Policy", url: "https://chroniqai.com/privacy" },
+        ]}
+      />
+
+      <section className="relative pt-24 pb-12 sm:pt-32 sm:pb-20 overflow-hidden">
         <div className="absolute inset-0 hero-gradient" />
         
-        <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-4xl mx-auto"
           >
-            <p className="font-luxury text-sm text-platinum/70 tracking-[0.3em] uppercase mb-6 text-center">
+            <p className="font-luxury text-sm text-platinum/70 tracking-[0.3em] uppercase mb-4 sm:mb-6 text-center">
               Legal
             </p>
-            <h1 className="font-luxury text-4xl md:text-5xl font-semibold text-foreground leading-tight mb-6 text-center">
+            <h1 className="font-luxury text-[clamp(2rem,4.5vw,3rem)] font-semibold text-foreground leading-tight mb-4 sm:mb-6 text-center">
               Privacy Policy
             </h1>
             <p className="font-modern text-muted-foreground text-center mb-4">
               Last updated: January 2026
             </p>
-            <p className="font-modern text-muted-foreground text-center max-w-2xl mx-auto">
+            <p className="font-modern text-[15px] sm:text-base text-muted-foreground text-center max-w-2xl mx-auto">
               Your privacy is fundamental to how we operate. This policy explains how 
               ChroniqAI collects, uses, and protects your information.
             </p>
@@ -139,8 +153,8 @@ export default function Privacy() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="container mx-auto px-6 lg:px-8">
+      <section className="py-12 lg:py-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0 }}
@@ -167,7 +181,7 @@ export default function Privacy() {
                   For privacy-related inquiries or to exercise your rights:
                 </p>
                 <div className="font-modern text-muted-foreground">
-                  <p>Email: <a href="mailto:privacy@chroniqai.com" className="text-platinum hover:underline">privacy@chroniqai.com</a></p>
+                  <p>Email: <a href="mailto:privacy@chroniqai.com" className="text-platinum hover:underline inline-flex items-center min-h-[44px]">privacy@chroniqai.com</a></p>
                   <p>Address: Delhi, India</p>
                 </div>
               </div>

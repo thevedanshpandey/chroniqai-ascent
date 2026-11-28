@@ -2,9 +2,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { BreadcrumbSchema } from "@/components/seo/StructuredData";
 import { LuxuryButton } from "@/components/ui/luxury-button";
 import { AuditModal } from "@/components/modals/AuditModal";
-import { ArrowRight, Layers, Lightbulb, ShieldAlert, Sparkles, Target, Zap } from "lucide-react";
+import { ArrowRight, Lightbulb } from "lucide-react";
 
 const principles = [
   {
@@ -67,36 +68,42 @@ export default function HowWeThink() {
       <SEOHead
         title="How We Think — ChroniqAI B2B Revenue Thesis"
         description="Our core thesis on B2B revenue infrastructure, why traditional outbound fails, and how AI-native systems generate predictable pipeline."
+        canonical="https://chroniqai.com/how-we-think"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://chroniqai.com" },
+          { name: "How We Think", url: "https://chroniqai.com/how-we-think" },
+        ]}
       />
 
-      <div className="pt-32 pb-24 relative overflow-hidden">
+      <div className="pt-24 pb-16 sm:pt-32 sm:pb-24 relative overflow-hidden">
         {/* Glow backdrop */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] hero-gradient pointer-events-none -z-10" />
 
-        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center space-y-6 mb-20"
+            className="text-center space-y-5 mb-12 sm:mb-20"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/80 border border-primary/20 text-xs font-medium text-platinum">
-              <Sparkles size={14} className="text-platinum-glow" />
+            <div className="font-mono text-xs tracking-[0.16em] uppercase text-[#53A8FF]">
               The ChroniqAI Revenue Thesis
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-luxury text-white tracking-tight leading-[1.1]">
+            <h1 className="text-[clamp(2rem,5vw,4.25rem)] font-display font-semibold text-[#F5F7FA] tracking-tight leading-[1.08]">
               How We Think
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground font-modern max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[15px] sm:text-xl text-[#9CA9BC] font-sans max-w-2xl mx-auto leading-relaxed">
               We do not view revenue growth as a series of marketing campaigns. We treat B2B revenue generation as an engineering problem requiring repeatable infrastructure.
             </p>
           </motion.div>
 
           {/* Principles Stack */}
-          <div className="space-y-16">
+          <div className="space-y-8 sm:space-y-16">
             {principles.map((p, idx) => (
               <motion.div
                 key={p.number}
@@ -104,7 +111,7 @@ export default function HowWeThink() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="p-8 md:p-12 rounded-2xl border border-glass-border bg-card/60 backdrop-blur-xl relative overflow-hidden group hover:border-primary/40 transition-colors"
+                className="p-5 sm:p-8 md:p-12 rounded-2xl border border-glass-border bg-card/60 backdrop-blur-xl relative overflow-hidden group hover:border-primary/40 transition-colors"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
                   <div>
@@ -140,22 +147,23 @@ export default function HowWeThink() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-24 p-10 md:p-14 rounded-2xl border border-glass-border bg-gradient-card text-center space-y-6"
+            className="mt-14 sm:mt-24 p-6 sm:p-10 md:p-14 rounded-2xl border border-[rgba(148,163,184,0.16)] bg-gradient-to-b from-[#0D1523] to-[#050912] text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-luxury text-white">
+            <h2 className="text-2xl sm:text-4xl font-display font-semibold text-[#F5F7FA]">
               Ready for Revenue Infrastructure?
             </h2>
-            <p className="text-muted-foreground text-base max-w-xl mx-auto leading-relaxed">
+            <p className="text-[#9CA9BC] text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed">
               Schedule a 45-minute Free Revenue System Audit to analyze your outbound signals, messaging resonance, and pipeline architecture.
             </p>
-            <div className="pt-4">
+            <div className="pt-2 sm:pt-4">
               <LuxuryButton
-                variant="platinum"
+                variant="primary"
                 size="lg"
                 onClick={() => setIsAuditModalOpen(true)}
+                className="w-full sm:w-auto min-h-[48px]"
               >
-                Get My Free Revenue System Audit
-                <ArrowRight size={18} className="ml-2" />
+                <span>Get My Free Revenue System Audit</span>
+                <ArrowRight size={18} />
               </LuxuryButton>
             </div>
           </motion.div>

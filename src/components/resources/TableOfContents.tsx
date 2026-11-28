@@ -67,8 +67,10 @@ export function TableOfContents({ sections, items }: TableOfContentsProps) {
           <span>Table of Contents</span>
         </div>
         <button
+          type="button"
+          aria-expanded={isOpenMobile}
           onClick={() => setIsOpenMobile(!isOpenMobile)}
-          className="lg:hidden text-xs text-muted-foreground flex items-center gap-1 font-mono hover:text-white"
+          className="lg:hidden min-h-[44px] px-2 text-xs text-muted-foreground flex items-center gap-1 font-mono hover:text-white"
         >
           <span>{isOpenMobile ? "Collapse" : "Expand"}</span>
           <ChevronDown
@@ -80,7 +82,7 @@ export function TableOfContents({ sections, items }: TableOfContentsProps) {
 
       <div
         className={cn(
-          "space-y-1.5 transition-all duration-300",
+          "space-y-1 transition-all duration-300",
           !isOpenMobile && "hidden lg:block"
         )}
       >
@@ -90,10 +92,11 @@ export function TableOfContents({ sections, items }: TableOfContentsProps) {
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => scrollToSection(item.id)}
               className={cn(
-                "w-full text-left py-1.5 px-2.5 rounded-lg text-xs font-modern transition-all duration-200 block truncate",
-                isH3 ? "pl-5 text-muted-foreground/80 text-[11px]" : "pl-2.5",
+                "w-full text-left min-h-[44px] lg:min-h-0 py-2.5 lg:py-1.5 px-2.5 rounded-lg text-sm lg:text-xs font-modern transition-all duration-200 block truncate",
+                isH3 ? "pl-5 text-muted-foreground/80 text-xs lg:text-[11px]" : "pl-2.5",
                 isActive
                   ? "bg-secondary/80 text-white font-medium border-l-2 border-platinum pl-2"
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary/40"

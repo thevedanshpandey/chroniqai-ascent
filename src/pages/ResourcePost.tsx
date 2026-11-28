@@ -9,7 +9,6 @@ import { PostCTA } from "@/components/resources/PostCTA";
 import { PostSchema } from "@/components/resources/PostSchema";
 import { ResourcePost as ResourcePostType } from "@/data/resources/types";
 import { fetchWordPressPostBySlug, fetchWordPressPosts } from "@/services/wordpress";
-import { getPostBySlug as getLocalPostBySlug, getRelatedPosts as getLocalRelatedPosts } from "@/data/resources/posts";
 import {
   getUnlockedResource,
   saveUnlockedResource,
@@ -72,12 +71,8 @@ export default function ResourcePost() {
     }
   };
 
-  const [post, setPost] = useState<ResourcePostType | undefined>(() =>
-    slug ? getLocalPostBySlug(slug) : undefined
-  );
-  const [relatedPosts, setRelatedPosts] = useState<ResourcePostType[]>(() =>
-    slug ? getLocalRelatedPosts(slug) : []
-  );
+  const [post, setPost] = useState<ResourcePostType | undefined>(undefined);
+  const [relatedPosts, setRelatedPosts] = useState<ResourcePostType[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [readingProgress, setReadingProgress] = useState<number>(0);
 
@@ -173,11 +168,11 @@ export default function ResourcePost() {
         />
         <PostSchema post={post} />
 
-        <main className="pt-32 pb-24 relative overflow-hidden text-left min-h-[80vh] flex flex-col justify-center">
+        <main className="pt-24 pb-16 sm:pt-32 sm:pb-24 relative overflow-hidden text-left min-h-[80vh] flex flex-col justify-center">
           {/* Subtle luxury ambient glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[450px] hero-gradient pointer-events-none -z-10" />
 
-          <div className="container mx-auto px-6 max-w-4xl">
+          <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
             <PostCTA
               variant="top-gate"
               postTitle={post.title}
@@ -202,7 +197,7 @@ export default function ResourcePost() {
     <PageLayout>
       {/* Reading Progress Indicator for Long-Form Guide UX */}
       <div
-        className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-platinum via-platinum-glow to-white z-50 pointer-events-none transition-all duration-150 ease-out"
+        className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#0066FF] via-[#53A8FF] to-[#F5F7FA] z-50 pointer-events-none transition-all duration-150 ease-out"
         style={{ width: `${readingProgress}%` }}
         aria-hidden="true"
       />
@@ -218,11 +213,11 @@ export default function ResourcePost() {
       {/* JSON-LD Schema (Article, Breadcrumbs, FAQPage, Organization + Rank Math / Yoast) */}
       <PostSchema post={post} />
 
-      <article className="pt-28 pb-24 relative overflow-hidden text-left">
+      <article className="pt-24 pb-16 sm:pt-28 sm:pb-24 relative overflow-hidden text-left">
         {/* Glow backdrop */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[450px] hero-gradient pointer-events-none -z-10" />
 
-        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumbs" className="mb-8">
             <ol className="flex items-center gap-2 text-xs font-mono text-muted-foreground flex-wrap">
@@ -249,13 +244,12 @@ export default function ResourcePost() {
           </nav>
 
           {/* Article Header */}
-          <header className="space-y-6 mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/80 border border-primary/20 text-xs font-mono text-platinum">
-              <Sparkles size={12} className="text-platinum-glow" />
-              <span>{post.category}</span>
+          <header className="space-y-6 mb-10 sm:mb-12">
+            <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#53A8FF]">
+              {post.category}
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-luxury text-white tracking-tight leading-[1.15]">
+            <h1 className="text-[clamp(1.75rem,4.5vw,3.5rem)] font-display font-semibold text-[#F5F7FA] tracking-tight leading-[1.12]">
               {post.title}
             </h1>
 
@@ -305,7 +299,7 @@ export default function ResourcePost() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="flex items-center gap-1.5">
                   <Calendar size={13} />
                   Published {post.publishDate}
@@ -322,10 +316,10 @@ export default function ResourcePost() {
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="p-1.5 rounded-lg bg-secondary/60 hover:bg-secondary hover:text-white transition-colors"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-secondary/60 hover:bg-secondary hover:text-white transition-colors"
                   aria-label="Share article link"
                 >
-                  <Share2 size={14} />
+                  <Share2 size={15} />
                 </button>
               </div>
             </div>
@@ -525,8 +519,10 @@ export default function ResourcePost() {
                           className="rounded-xl border border-glass-border bg-card/60 overflow-hidden transition-all duration-200"
                         >
                           <button
+                            type="button"
+                            aria-expanded={isOpen}
                             onClick={() => setOpenFaqIndex(isOpen ? null : fIdx)}
-                            className="w-full text-left p-5 flex items-center justify-between gap-4 font-luxury text-base sm:text-lg text-white hover:text-platinum transition-colors"
+                            className="w-full min-h-[52px] text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-luxury text-base sm:text-lg text-white hover:text-platinum transition-colors"
                           >
                             <span>{faq.question}</span>
                             <span className="font-mono text-xs text-muted-foreground shrink-0">
@@ -534,7 +530,7 @@ export default function ResourcePost() {
                             </span>
                           </button>
                           {isOpen && (
-                            <div className="px-5 pb-5 pt-1 text-sm text-muted-foreground font-modern leading-relaxed border-t border-border/30 animate-in fade-in duration-200">
+                            <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-muted-foreground font-modern leading-relaxed border-t border-border/30 animate-in fade-in duration-200">
                               {faq.answer}
                             </div>
                           )}
