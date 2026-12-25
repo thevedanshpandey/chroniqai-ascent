@@ -1,0 +1,56 @@
+/* Orbital paths follow the horizon while the camera settles. */
+.routes,.sunrise{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.sunrise{inset:46.8% auto auto 50%;width:59%;height:33%;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,#86d9ff4a,#006dff29 33%,#0351ff12 58%,transparent);mix-blend-mode:screen}
+.routes{overflow:visible}
+#features,#industriesList{position:relative;isolation:isolate}
+.selectionLight{display:block;position:absolute;pointer-events:none;top:0;left:0;transform-origin:0 0;z-index:-1}
+#features .selectionLight{background:linear-gradient(172deg,#fff,#dae9ff);border-radius:22px;box-shadow:0 3px 16px #0d418832}
+#features.hasLight button[aria-pressed=true]{background:transparent}
+#features.hasLight button{transition:color .2s .08s,box-shadow .2s}
+#industriesList .selectionLight{background:linear-gradient(100deg,#10326bd4,#0b1e3c52);border:1px solid #397eff66;border-radius:12px}
+#industriesList.hasLight button[aria-pressed=true]{background:transparent;border-color:transparent}
+#industriesList.hasLight button{transition:color .27s,background .3s}
+#industriesList .selectionLight:before{content:"";position:absolute;top:23%;bottom:23%;left:-1px;width:2px;background:#61c4ff;border-radius:3px;box-shadow:0 0 12px #008aff}
+@media(max-width:760px){#industriesList .selectionLight:before{display:none}}
+.pairings article{isolation:isolate;position:relative}
+.pairings .productShot{transition:transform .55s var(--ease)}
+.pairings article:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(340px circle at var(--point-x,50%) var(--point-y,50%),#2587ff24,transparent 85%);transition:opacity .52s}
+.echo{position:absolute;top:38.18%;left:30.86%;width:14.6%;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.echo i{position:absolute;inset:0;border-radius:50%;opacity:0;border:1px solid #98eeff;box-shadow:0 0 12px #29a4ff91,inset 0 0 14px #29a4ff91}
+@keyframes transmit{0%{offset-distance:0%;opacity:0}4%,56%{opacity:1}66%,100%{offset-distance:100%;opacity:0}}
+@keyframes dawn{0%{opacity:0;scale:.35}40%{opacity:1;scale:1.17}100%{opacity:.61;scale:1}}
+@keyframes emerge{0%{opacity:0;translate:0 17px;clip-path:inset(0 0 100% 0)}100%{opacity:1;translate:0 0;clip-path:inset(0 0 -1em 0)}}
+@keyframes waves{0%{transform:scale(.96);opacity:0}16%{opacity:.88}100%{transform:scale(1.52);opacity:0}}
+@keyframes rim{from{scale:1.045;opacity:.24}to{scale:1;opacity:.94}}
+@keyframes construct{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes launch{0%{opacity:.25;transform:translateY(14px) scale(.992)}100%{opacity:1;transform:none}}
+@keyframes drawRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ #planet.motion-visible .beacon{animation:transmit var(--duration) var(--offset) linear infinite both}
+ #planet .sunrise{animation:dawn 2.55s .16s var(--ease) both;transform-origin:0 0}
+ .hero h1 span{display:inline-block;animation:emerge .95s .16s var(--ease) both}
+ .hero h1 br+span{vertical-align:top}
+ .hero h1{animation-duration:.94s}
+ .hero p{animation-delay:.24s}
+ .hero .actions{animation-delay:.31s}
+ .orbwrap .motion-visible .echo i{animation:waves 2.7s ease-out infinite}
+ .orbwrap .motion-visible .echo i+i{animation-delay:1.35s}
+ #industries.motion-visible .structure{animation:construct .6s var(--ease) var(--lag) both;transform-box:fill-box;transform-origin:center bottom}
+ #industries.motion-visible .routeSignal{stroke-dasharray:1;animation:drawRoute 1s var(--ease) .18s both}
+ #industries:not(.motion-visible) .ping{animation-play-state:paused}
+ .horizonIn .earthLayer{animation:rim 1.6s var(--ease) both;transform-origin:50% 77%}
+ .horizonIn>:is(h2,p,button){animation:launch .84s var(--ease) both}
+ .horizonIn p{animation-delay:.09s}
+ .horizonIn button{animation-delay:.18s;animation-fill-mode:backwards}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .pairings article:hover:before{opacity:1}
+ .pairings article:hover{border-color:#4b8ced7a}
+ .pairings article{transition:border-color .45s}
+}
+@media(max-width:720px){
+ .hero h1 span{display:inline;animation:none}
+ .routes{opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){.beacon,.echo{display:none}}
+@supports not (offset-path:path('M0 0 L5 5')){.beacon{display:none}}

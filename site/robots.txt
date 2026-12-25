@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chroniqai.com/sitemap.xml

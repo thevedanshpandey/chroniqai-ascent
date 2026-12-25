@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
+const origin = new URL(process.env.SITE_ORIGIN || 'https://chroniqai.com').origin;
+fs.rmSync('dist', { recursive: true, force: true });
+fs.cpSync('site', 'dist', { recursive: true });
+execFileSync(process.execPath, ['search.cjs'], { env: { ...process.env, SITE_ORIGIN: origin }, stdio: 'inherit' });
+const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+const previous = fs.readFileSync('legacy-sitemap.xml', 'utf8');
+const legacy = [...previous.matchAll(/<url>\s*<loc>(https:\/\/chroniqai\.com\/resources(?:\/[^<]*)?)<\/loc>[\s\S]*?<\/url>/g)].map(m => m[0].replaceAll('https://chroniqai.com', origin));
+fs.writeFileSync('dist/sitemap.xml', sitemap.replace('</urlset>', legacy.join('\n') + '\n</urlset>'));
+console.log('Production website built to dist/');

@@ -1,0 +1,24 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(gravity|ironman|platform|solutions|modules)/?$ /gravity-ai/ [R=301,L]
+  RewriteRule ^(os|chroniq-os)/?$ /gravity-os/ [R=301,L]
+  RewriteRule ^resources/?$ /resources.php [L,QSA]
+  RewriteRule ^resources/([a-zA-Z0-9_-]+)/?$ /resources.php?slug=$1 [L,QSA]
+  RewriteRule ^score-calculator/?$ https://os.chroniqai.com/book/gravitydiscovery [R=302,L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.(xml|txt|json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

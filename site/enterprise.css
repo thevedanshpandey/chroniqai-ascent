@@ -1,0 +1,209 @@
+/* A pinned report stays still between changes of department. */
+#platform,#industries{width:100%;position:relative;margin:auto;background:none;--stride:85svh;scroll-margin-top:-88px}
+.tourPin{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:84px 3% 18px;background:radial-gradient(ellipse 56% 52% at 50% 55%,#0d5bdb28,transparent);border-top:1px solid #ffffff12}
+#platform h2{font-size:clamp(2rem,min(4.4vw,6svh),4rem);max-width:none;margin:0}
+#platform #features{margin:clamp(10px,2svh,22px) auto 0;max-width:100%}
+#platform #features button{padding-inline:clamp(10px,1.45vw,25px)}
+#platform #example{width:min(100%,1010px,calc((100svh - 366px)*1.5));margin:2svh auto 1.2svh;filter:drop-shadow(0 16px 32px #0005)}
+#example picture,#example img{display:block}
+#platform .caption{max-width:100%;gap:0 24px}
+#previewText{color:#bdc5d3;font-size:.96rem}
+#tryScreen{min-height:44px;padding:6px 0;font-size:.95rem}
+.tourFoot{width:min(375px,94%);display:flex;gap:15px;align-items:center;color:#a7b1c2;font-variant-numeric:tabular-nums;font-size:.82rem}
+.tourFoot a{padding:10px 0;color:#b5c6df}
+.tourFoot a:hover{color:white}
+.tourFoot div{flex:1;height:3px;background:#202937;border-radius:5px}
+.tourFoot b{display:block;height:100%;border-radius:5px;background:#499aff;box-shadow:0 0 9px #2487ff85;transition:width .42s var(--ease)}
+.rest{display:none}
+@media(min-height:621px) and (prefers-reduced-motion:no-preference){
+ #platform,#industries{height:calc(100svh + var(--stride)*var(--steps))}
+ .tourPin,.industryPin{position:sticky;top:0;height:100svh}
+ .rest{display:block;position:absolute;top:calc(var(--stride)*var(--i) + 88px);width:1px;height:1px;pointer-events:none}
+}
+@media(min-height:621px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ html{scroll-snap-type:y proximity}
+ .rest{scroll-snap-align:start;scroll-snap-stop:always}
+}
+@media(min-width:921px) and (max-width:1100px){nav{gap:1.85vw;font-size:.85rem}}
+@media(max-width:800px){
+ #platform #features button{font-size:.84rem;padding-inline:8px}
+ #platform #features{gap:0}
+ #platform .caption{flex-direction:column}
+ #previewText{max-width:37ch;line-height:1.4;text-wrap:balance}
+ .tourPin{padding:73px 3% 6px}
+ #platform #example{width:min(100%,calc((100svh - 350px)*1.5))}
+}
+@media(max-width:680px){
+ #platform #features{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:min(460px,100%);gap:2px;border-radius:20px}
+ #platform #features button:nth-child(n){grid-column:span 3;padding:4px 0;min-height:40px;font-size:clamp(.76rem,3.48vw,.89rem)}
+ #platform #features button:nth-child(n+5){grid-column:span 4}
+ #platform h2{max-width:10.8em;font-size:clamp(1.75rem,8vw,2.5rem)}
+ #platform #example{width:min(100%,calc((100svh - 405px)*1.5))}
+}
+@media(max-width:600px){
+ #platform #example{width:min(100%,calc((100svh - 410px)*.925));margin-top:1.5svh;margin-bottom:1.5svh}
+ #platform #example img{aspect-ratio:668/722}
+ #example .expand{width:34px;bottom:-6px;right:-4px}
+ #previewText{font-size:.91rem}
+ #platform .tourFoot{width:min(310px,94%)}
+}
+@media(max-height:620px),(prefers-reduced-motion:reduce){
+ #platform #example{width:min(100%,860px)}
+ .tourPin{padding-block:60px}
+ .tourFoot{display:none}
+}
+@media(min-height:621px) and (max-height:720px) and (max-width:680px){
+ #platform h2{font-size:1.66rem}
+ #platform #features{margin-top:7px}
+ #platform #example{width:min(100%,calc((100svh - 371px)*.925))}
+}
+/* Sector selector */
+.sectors{display:grid;grid-template-columns: .82fr 1.48fr;gap:5%;margin-top:42px}
+#industriesList{display:grid;position:relative;align-content:stretch;gap:2px}
+#industriesList button{display:flex;align-items:center;gap:18px;font:500 clamp(1.08rem,1.55vw,1.42rem) Tight,Inter,sans-serif;min-height:51px;color:#a6afc1;padding:11px 16px;border:1px solid transparent;border-radius:12px;letter-spacing:-.02em}
+#industriesList small{font:500 .77rem Inter;color:#6b7893}
+#industriesList .icon{margin-left:auto;font-size:1rem;opacity:0}
+#industriesList button:hover{background:#ffffff09;color:#fff}
+#industriesList button[aria-pressed=true]{background:linear-gradient(99deg,#10326b94,#0a1b3760);border-color:#337cef61;color:white}
+#industriesList button[aria-pressed=true] small,#industriesList button[aria-pressed=true] .icon{color:#65adff;opacity:1}
+#sector{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-radius:28px;border:1px solid #32445d;background:radial-gradient(ellipse 65% 60% at 50% 25%,#103676,#0a162c80 61%,transparent),linear-gradient(#0a101b,#080c13)}
+#district{height:clamp(312px,25vw,376px);display:grid;place-items:center}
+#district svg{width:100%;height:100%;min-height:0;overflow:visible;filter:drop-shadow(0 18px 20px #0006)}
+#sectorText{padding:4px 6% 34px}
+#sectorText>span{color:#7cb6ff;font-size:.9rem}
+#sectorText h3{font-size:clamp(1.55rem,2.45vw,2.25rem);margin-top:8px;letter-spacing:-.03em}
+#sectorText p{margin-top:10px;max-width:52ch;font-size:1.02rem;line-height:1.5;color:#c4cada}
+#sectorText div{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+#sectorText small{padding:5px 10px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff06;color:#c6d6ec}
+.sectorControls{position:absolute;top:17px;right:17px;display:flex;gap:6px}
+.sectorControls button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#0a1222aa;border:1px solid var(--line)}
+.sectorControls button:hover{background:#2658ab}
+@keyframes pulseSite{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.7);opacity:0}}
+.ping{animation:pulseSite 2.4s ease-out infinite}
+@media(max-width:760px){
+ .sectors{display:block;margin-top:20px}
+ #industriesList{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}
+ #industriesList button{flex:none;border-color:#ffffff24;font-size:.96rem;min-height:44px;padding:8px 14px}
+ #industriesList :is(.icon,small){display:none}
+ .sectorControls{right:10px;top:10px}
+ #district{height:clamp(206px,58vw,320px);padding-top:21px}
+ #sectorText{padding:6px 6% 24px}
+ #sectorText p{font-size:.95rem;min-height:4.5em}
+ #sectorText div{gap:4px;margin-top:13px}
+ #sectorText small{font-size:.74rem;padding:4px 6px}
+}
+/* Founders */
+.people{position:relative;margin:0;isolation:isolate;background:radial-gradient(ellipse 52% 56% at 50% 58%,#245fbc99,#05182c00);overflow:hidden}
+.people img{display:block;width:100%;height:auto;transform:translateX(var(--shift,0px));transition:transform .65s var(--ease);mask-image:linear-gradient(black 56%,transparent 100%)}
+.people figcaption{position:absolute;inset:auto 0 4%;display:grid;grid-template-columns:1fr 1fr;text-align:center;font:550 clamp(1.16rem,1.8vw,1.7rem) Tight;letter-spacing:-.02em;text-shadow:0 1px 10px black}
+.people small{display:block;margin-top:5px;font:460 .86rem Inter;color:#b5c9e7;letter-spacing:0}
+@media(max-width:719px){.people{max-width:490px;margin:auto}.people figcaption{bottom:0}}
+/* Keep the complete horizon above a dark blend into the footer. */
+.end{background:#040507;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:clamp(505px,38vw,800px);padding:64px 20px 11vw}
+.end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#040507,transparent 30%,transparent 75%,#040507 99%)}
+.end :is(h2,p){text-shadow:0 3px 25px black}
+.end p{max-width:90%;text-wrap:balance}
+@media(max-width:760px){
+ .end{min-height:440px;padding:26px 16px 104px}
+
+ .end p{font-size:.99rem}
+}
+dialog.booking{width:min(720px,96vw);max-width:96vw;max-height:95dvh;overflow:hidden;background:#090f18}
+.booking .dialogBody{padding:0}
+.bookingHead{display:flex;gap:14px;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--line);padding:0 65px 0 20px}
+.booking #content h2{margin:0;font-size:1.25rem}
+.bookingHead a{font-size:.82rem;color:#9ec4ff}
+.booking #close{top:9px;right:10px}
+.booking iframe{display:block;width:100%;height:min(760px,95dvh - 64px);border:0;color-scheme:normal}
+@media(max-width:380px){.bookingHead{gap:5px;padding-left:12px}.bookingHead a{font-size:.735rem}.booking #content h2{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.ping{animation:none}}
+
+/* Fixed geometry keeps the illustration and progress bar steady between industries. */
+.industryPin{padding:clamp(54px,7vw,98px) 0}
+.industryPin .tourFoot{margin:14px auto 0}
+.industryPin h2{font-size:clamp(2rem,min(4.4vw,6svh),4rem)}
+#industriesList .icon{transform:translateX(-4px);transition:opacity .22s,transform .35s var(--ease)}
+#industriesList button[aria-pressed=true] .icon{transform:none}
+#industriesList small{transition:color .28s}
+.people{border-radius:24px}
+.people img{mask-image:linear-gradient(black 58%,#000b 70%,transparent 99%)}
+.people figcaption{bottom:5%}
+.people span{transition:transform .55s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .people:hover span{transform:translateY(-3px)}
+ .under .icon,.tourFoot a{transition:transform .28s var(--ease),color .28s}
+ .under:hover .icon{transform:translateX(3px)}
+ .tourFoot a:hover{transform:translateY(2px)}
+ .sectorControls button:active{transform:scale(.94)}
+}
+@media(min-height:621px) and (prefers-reduced-motion:no-preference){
+ .industryPin{display:flex;flex-direction:column;justify-content:center;padding:84px 0 10px}
+ .industryPin .sectors{margin-top:clamp(16px,3svh,32px);min-height:0;flex:none}
+ .industryPin .tourFoot{margin-top:clamp(5px,1.6svh,20px)}
+ #industriesList button{min-height:0;padding-block:0}
+ #sector{justify-content:flex-start}
+ #district{min-height:0;flex:1;height:auto;display:block}
+ #sectorText{flex:none;height:clamp(194px,25svh,236px);padding-bottom:8px}
+ #sectorText div{margin-top:14px}
+}
+@media(min-height:621px) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+ .industryPin .sectors{height:min(61svh,612px)}
+ .industryPin h2{text-align:center}
+ #sectorText p{min-height:3em}
+}
+@media(min-height:621px) and (min-width:761px) and (max-width:1050px) and (prefers-reduced-motion:no-preference){
+ .industryPin .sectors{gap:3%}
+ #industriesList button{padding-inline:10px;gap:10px}
+ #sectorText{height:214px;padding-inline:5%}
+ #sectorText h3{font-size:1.55rem}
+ #sectorText p{font-size:.94rem}
+ #sectorText small{padding:4px 6px;font-size:.76rem}
+}
+@media(min-height:621px) and (max-height:750px) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+ #sectorText{height:164px}
+ #sectorText h3{margin-top:4px;font-size:1.56rem}
+ #sectorText p{margin-top:6px;font-size:.935rem}
+ #sectorText div{margin-top:8px}
+ #sectorText small{font-size:.74rem;padding:3px 6px}
+ #sectorText>span{display:none}
+ #district{padding:4px 0 6px}
+ #industriesList button{font-size:1.08rem}
+}
+@media(max-width:760px){
+ .industryPin h2{font-size:clamp(1.77rem,8vw,2.45rem);text-align:center}
+ #industriesList button{scroll-margin-inline:12px}
+ #sectorText>span{display:none}
+ #sectorText h3{margin:0}
+ #sectorText p{margin-top:8px}
+ .people small{font-size:.79rem}
+ .people{border-radius:16px}
+}
+@media(min-height:621px) and (max-width:760px) and (prefers-reduced-motion:no-preference){
+ .industryPin{padding:75px 0 8px}
+ .industryPin .sectors{margin-top:14px}
+ .industryPin .tourFoot{margin-top:6px}
+ #industriesList{padding:0 0 12px}
+ #industriesList button{min-height:44px}
+ #sector{height:min(100svh - 265px,560px);border-radius:21px}
+ #sectorText{height:210px;padding:6px 5% 0}
+ #sectorText h3{font-size:clamp(1.35rem,5.8vw,1.65rem)}
+ #sectorText p{min-height:0;line-height:1.46}
+ #sectorText div{margin-top:12px}
+ #district{padding:30px 0 8px}
+}
+@media(min-height:621px) and (max-width:760px) and (max-height:740px) and (prefers-reduced-motion:no-preference){
+ #sectorText{height:160px}
+ #sectorText div{display:none}
+ #sectorText p{font-size:.915rem}
+ #district{padding-top:18px}
+}
+@media(max-width:370px) and (min-height:621px) and (prefers-reduced-motion:no-preference){
+ #sectorText div{display:none}
+ #sectorText{height:170px}
+ #sectorText p{font-size:.9rem}
+ #sectorText h3{font-size:1.29rem}
+}
+@media(prefers-reduced-motion:reduce),(max-height:620px){
+ .industryPin{padding-block:50px}
+ #industriesList button{padding-block:10px}
+}

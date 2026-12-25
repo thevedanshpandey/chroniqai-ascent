@@ -1,0 +1,189 @@
+/* A flat rendering surface keeps small text and vector charts sharp. */
+.demo{perspective:none;width:min(1130px,87%)}
+.shell{transform:none;grid-template-columns:201px minmax(0,1fr)}
+.user{margin-top:auto}
+.sideNav{gap:2px}
+.sideNav button{min-height:41px}
+.osName,.bar{min-height:74px}
+.workspace{min-height:560px}
+#view{font-size:.91rem;line-height:1.42;color:#e1e7f4}
+.stat{display:block;color:var(--ink)}
+.stat:hover,.lane button:hover,.threads button:hover,.connectGrid button:hover,#example:hover{background-color:#17243b;border-color:#4787f48a}
+.stat .metric{font-size:.875rem;color:#b4bac8;font-weight:480;display:block}
+.stat .spark{height:30%;bottom:10%}
+.do,#tabs button,.lane button,.threads button,.connectGrid button,.logoGrid button{border-radius:9px;border:1px solid var(--line);background:#ffffff05;font-size:.875rem;line-height:1.4;font-weight:485;color:#dce3f5}
+.do{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:7px 12px;text-align:center}
+.do:hover,#tabs button:hover,.logoGrid button:hover{background-color:#ffffff10;border-color:#ffffff40}
+.do.primary{background:#255ff1;border-color:#4c80ff;color:white}
+.primary:hover{background:#3a71ff}
+.do.plain{padding:0;min-height:26px;background:transparent;color:#8eb7ff;border:0}
+.do.plain:hover{color:white}
+.do.active,.do.reserved,#tabs button[aria-pressed=true],.threads button[aria-pressed=true]{background:linear-gradient(120deg,#19499869,#213d704d);border-color:#4587ff77;color:#aed1ff}
+#tabs,.ops{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#tabs:not(:empty){margin:0 0 16px}
+#tabs button{min-height:38px;padding:7px 13px;color:#b1bbd1}
+.ops{margin:15px 0}
+.ops:last-child{margin-bottom:0}
+.box,.totals,.lane{background:linear-gradient(125deg,#141a26,#0e1119);border:1px solid #ffffff1c;padding:18px;border-radius:14px;min-width:0}
+.boxtop,.entry,.exhead{display:flex;align-items:center;gap:12px}
+.boxtop{justify-content:space-between;margin-bottom:12px}
+.boxtop h3,.lane h3,#content h3{font:550 1rem/1.4 Inter,sans-serif;letter-spacing:-.02em}
+.entry{padding:14px 0;line-height:1.42;font-size:.91rem}
+.entry+.entry,.box>.ops+.entry,.box>.tip+.entry,.threads+.box>.entry{border-top:1px solid #ffffff12}
+.entry:last-child{padding-bottom:3px}
+.entry>.icon,.exhead>.icon{width:21px;height:21px;color:#76aaff}
+.pair{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
+.pair b{font-weight:520;color:#edf1fb}
+.pair small,#content .pair small,.todo small{display:block;color:#aab4c7;font-size:.854rem;font-weight:415;margin:3px 0 0}
+.badge{display:inline-flex;align-items:center;font-size:.788rem;line-height:1.4;border-radius:6px;padding:4px 8px;color:#9fc6ff;background:#2a64d531;font-weight:500}
+.badge.green{background:#25e3aa16;color:#56dbb6}
+.tip{color:#b0bbd1;font-size:.88rem;font-weight:420;line-height:1.55;margin:12px 0;overflow-wrap:anywhere}
+.tip:last-child{margin-bottom:2px}
+.duo,.board,.totals,.mailgrid,.connectGrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.totals{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px}
+.totals .pair b{font:530 clamp(1.24rem,1.8vw,1.7rem) Tight;letter-spacing:-.03em}
+.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.lane{padding:10px;border-radius:12px}
+.lane h3{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.88rem;margin:4px 2px 14px}
+.lane h3 small{font-size:.79rem;color:var(--muted)}
+.lane button{display:block;width:100%;padding:13px 10px;border-color:#ffffff18;background:#1a202d}
+.lane button+button,.threads button+button{margin-top:8px}
+.lane strong{display:block;font-size:1rem;font-weight:540;margin:16px 0 6px}
+.lane .badge{font-size:.76rem;padding:3px 6px}
+.mailgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.threads button,.duo .box>.do{width:100%;padding:11px 12px}
+.threads{padding:12px}
+.duo .box>.do{margin-top:7px;gap:12px}
+#view form .ops{justify-content:space-between}
+#view textarea{margin-top:15px;min-height:96px}
+#view details summary,#content details summary{font-size:.95rem;padding:14px 0}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.week>b{font-size:.88rem;text-align:center;font-weight:500;margin:10px 0}
+.week .do{padding:8px 5px;color:#abb8ce;min-height:56px;font-size:.84rem}
+.week .pair{text-align:center}
+.week .pair small{font-size:.785rem;color:#a7c7ff}
+progress{accent-color:#4382ff;max-width:95%;height:9px;border-radius:9px;border:0;overflow:hidden}
+progress::-webkit-progress-bar{background:#ffffff14}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#346fff,#56caff)}
+#feedback{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#102443;color:#edf6ff;padding:12px 22px;box-shadow:0 10px 30px #0007;border:1px solid #4c84df;border-radius:14px;font-size:.91rem;z-index:18;max-width:94vw;width:max-content;text-align:center;pointer-events:none}
+.demo:has(#feedback:not([hidden])){animation:none}
+.connectGrid,.logoGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.connectGrid button,.logoGrid button{display:flex;align-items:center;gap:12px;padding:14px 12px;min-width:0}
+.connectGrid [aria-pressed=true] .icon{color:#53ddb9}
+.connectGrid img,.logoGrid img,.brandIcon img{object-fit:contain;width:28px;height:28px;border-radius:6px}
+.brandIcon img{width:42px;height:42px;margin-bottom:20px}
+#content .box{margin:12px 0}
+#content .ops{margin:18px 0 24px}
+#content .do{min-height:43px}
+#response>.do{margin-top:20px}
+#example,.signalStory{width:100%;min-width:0;background:radial-gradient(ellipse at 95% 0,#10254798,transparent 64%),linear-gradient(135deg,#111621,#090c12);border-radius:22px;border:1px solid #ffffff2e;box-shadow:0 20px 90px #246bff12;padding:clamp(22px,2.5vw,40px)}
+#example{display:block;text-align:left}
+#example .entry{padding:17px 0}
+#example .exhead{font-size:1.35rem;font-weight:530;letter-spacing:-.04em;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.exhead .badge{margin-left:auto}
+#example .under{margin:12px 0 0;padding-bottom:0}
+#example .tip{background:#256aff13;color:#c4d9fc;padding:14px;border-radius:10px}
+#example .graph{height:122px}
+#example .axis{margin-bottom:17px}
+.signalStory{display:grid;grid-template-columns:1fr 1.04fr;gap:7%;align-items:center;margin-top:40px}
+#signalFlow{border-left:1px solid var(--line);padding-left:9%}
+#signalFlow .entry{padding:20px 0}
+#signalFlow .pair small{font-size:.94rem;line-height:1.55}
+#signalText h3{font-size:clamp(1.45rem,2.25vw,2rem);margin:23px 0 14px}
+#signalText p{font-size:1rem}
+#signalText .do{margin-top:22px;padding:11px 20px;border-radius:28px;font-size:.94rem}
+#stackTabs{margin:35px 0 22px}
+.logoGrid{display:grid}
+.logoGrid button{padding:19px 21px;gap:18px;border-radius:14px}
+.logoGrid .pair b{font-size:1.035rem}
+.logoGrid .icon{color:#8792a7;transition:transform .25s}
+.logoGrid button:hover .icon{transform:rotate(90deg);color:#fff}
+#stackBody>.tip{margin-top:20px}
+@media(max-width:1150px){
+ .demo{width:94%}.shell{grid-template-columns:182px minmax(0,1fr)}
+ .lane{padding:8px}.board{gap:7px}.lane button{padding:10px 8px}
+ .logoGrid button{gap:10px;padding:15px}
+}
+@media(max-width:920px){
+ .shell{display:block}.workspace{min-height:0}.demo{width:94%}
+ .sideNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 0}
+ .sideNav button{font-size:.855rem;padding:0 3px;justify-content:center;min-height:40px}
+ .osName{display:none}.user{display:none}.sideNav .icon{display:none}
+ .signalStory{gap:5%}.logoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #platform{grid-template-columns:1fr 1fr;gap:4%}
+ #example .totals{padding:10px;gap:6px}
+}
+@media(max-width:760px){
+ #platform{grid-template-columns:minmax(0,1fr);gap:20px}
+ .signalStory,.duo,.mailgrid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .board,.connectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #signalFlow{padding-left:0;border-left:none;border-top:1px solid var(--line)}
+ #signalFlow .entry{padding:12px 0}
+ .threads{display:flex;overflow:auto;gap:7px;padding:8px;align-items:stretch}
+ .threads button{flex-shrink:0;width:132px;padding:9px}.threads .do{width:auto}
+ .threads button+button{margin:0}.threads .pair small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #view .box{padding:14px}.entry .do,#tabs button,.ops .do{min-height:42px}
+ .sideNav{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .sideNav button{font-size:.86rem;min-height:38px}
+ .sideNav{padding-bottom:8px;border-bottom:1px solid var(--line)}
+ .bar{min-height:61px}.demo{scroll-margin-top:0}
+ #tabs{gap:4px}#tabs button{flex:1 0 auto;font-size:.82rem;padding:6px 8px}
+ .entry{gap:8px}.entry .do{padding:7px 9px;font-size:.82rem}
+ .totals{padding:12px;gap:7px}.totals .pair b{font-size:1.15rem}
+ .pair small,.badge{font-size:.8rem}
+ .week{gap:4px}.week .do{font-size:.76rem;padding:4px 0}.week .pair small{font-size:.75rem}
+ .week .reserved{grid-column:auto}
+ .logoGrid{gap:7px}.logoGrid button{padding:14px 9px;gap:9px}
+ .logoGrid .pair b{font-size:.94rem}.logoGrid .pair small{font-size:.81rem}
+ .logoGrid img{width:24px;height:24px}
+ #stackTabs{margin:22px 0 14px}.signalStory{margin-top:22px}
+ #example .entry{padding:12px 0}
+ #example .graph{height:82px}
+ #example .exhead{font-size:1.12rem}
+ .feature button{padding-block:13px}
+}
+@media(max-width:550px){
+ .logoGrid .icon,.connectGrid .icon{display:none}
+ .logoGrid button{flex-direction:column;align-items:start;padding:14px}
+ .connectGrid button{gap:9px;padding:10px 8px}.connectGrid img{width:22px;height:22px}
+ .connectGrid .pair small{font-size:.77rem}
+ .connectGrid [aria-pressed=true]{border-color:#52ddbb66}
+ #signalFlow .icon{display:none}
+ .do{font-size:.82rem;padding:8px}
+ .entry>.icon{display:none}
+ .week .do.reserved{grid-column:span 1}.week .pair b{font-size:.75rem}
+ .boxtop{gap:6px}.boxtop h3{font-size:.95rem}
+ .boxtop .do{padding:8px;font-size:.79rem}
+ #view .box{padding:12px}.threads{padding:7px!important}
+ #view>.entry{padding:12px 3px}
+ .totals .pair b{font-size:clamp(.95rem,4.4vw,1.22rem)}
+ .badge{padding:4px 6px}
+ .demofoot{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .sideNav button{font-size:.79rem}
+ #view .box{padding:9px}
+ .connectGrid button{display:grid;gap:6px}
+ .logoGrid button{padding:11px}
+ .week{gap:2px}.week .do{font-size:.75rem;letter-spacing:-.045em}
+ .lane .badge{font-size:.75rem;padding:3px}
+ .lane h3{font-size:.8rem}
+ .lane{padding:6px}
+ #example,.signalStory{padding:16px}
+ .totals{padding:9px}
+ .totals .pair small{font-size:.76rem}
+}
+#view .boxtop h3{overflow-wrap:anywhere;min-width:0}
+#view>.ops:first-child{margin:0}
+#view .tip+.axis{display:none}
+#prospects{font-size:1rem}
+@media(max-width:550px){
+ .logoGrid button{padding:11px 12px;gap:7px}
+ .logoGrid img{width:22px;height:22px}
+ .logoGrid .pair small{line-height:1.25}
+ .logoGrid .pair b{font-size:.897rem}
+ .logoGrid{gap:6px}
+ .week .reserved{position:relative}
+ .week .reserved .pair small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:2px}
+ #signalText .do{padding:10px 15px}
+}
